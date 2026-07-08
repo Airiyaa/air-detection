@@ -1,0 +1,25 @@
+# Keil / MDK generated files
+MDK-ARM/STM3210E-EVAL/
+MDK-ARM/DebugConfig/
+MDK-ARM/RTE/
+*.o
+*.d
+*.axf
+*.map
+*.lst
+*.lnp
+*.dep
+*.htm
+*.build_log.htm
+*.uvguix.*
+*.uvgui.*
+*.scvd
+*.crf
+*.iex
+*.i
+
+# Local temporary files
+*.bak
+*.tmp
+*.log
+manual-obj/
