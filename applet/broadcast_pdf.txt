@@ -1,0 +1,257 @@
+                       3.广播组网-无线数据传输
+1．实验内容
+1) 掌握串口的使用
+2) 掌握协调器和终端通讯过程
+
+
+2．实现现象
+终端发“0123456789”协调器收到后通过串口发给电脑，串口调试助手显示接收到的字符串
+
+
+3．实验详解
+    此实验是基于“2.协议栈中串口基础实验”的，只需在原工程上增加发送和接收部分即可。
+打开《3.高级篇-zigbee 协议栈应用与组网\3.广播组网-无线数据传输\ZStack-CC2530-2.3.0-
+1.4.0\Projects\zstack\Samples\SampleApp\CC2530DB\SampleApp.eww 》工程。在左边
+workspace 目录下比较重要的两个文件夹分别是 Zmain 和 App。我们开发主要在 App 文件夹进
+行，这也是用户自己添加自己代码的地方。主要修改 SampleApp.c 和 SampleApp.h 即可，如图
+1 所示。
+
+
+
+
+1                                                           技术工程师: QQ 2357481431
+                                  公司网站：http://www.csgsm.com 店铺：http://520ic.taobao.com/
+                                                      创造奇迹 思索未来             科技共赢！
+    由于此实验中只需在上个实验的基础上，修两个地方；我们就先修改，观察实现现象，再分
+析源码。
+
+
+1) 接收数据（红色字体为新增代码）
+SampleApp_MessageMSGCB ， 在函数 case SAMPLEAPP_PERIODIC_CLUSTERID:下面增加
+三行代码，修改后如下：
+
+
+void SampleApp_MessageMSGCB( afIncomingMSGPacket_t *pkt ) //接收数据
+{
+uint16 flashTime;
+switch ( pkt->clusterId )
+
+2                                                            技术工程师: QQ 2357481431
+                                   公司网站：http://www.csgsm.com 店铺：http://520ic.taobao.com/
+                                                       创造奇迹 思索未来             科技共赢！
+{
+case SAMPLEAPP_PERIODIC_CLUSTERID:
+HalUARTWrite(0, "Rx:", 3); //提示信息
+HalUARTWrite(0, pkt->cmd.Data, pkt->cmd.DataLength); //输出接收到的数据
+HalUARTWrite(0, "\n", 1); //回车换行
+break;
+case SAMPLEAPP_FLASH_CLUSTERID: //此实验没有使用，到后面实验详解
+flashTime = BUILD_UINT16(pkt->cmd.Data[1], pkt->cmd.Data[2] );
+HalLedBlink( HAL_LED_4, 4, 50, (flashTime / 4) );
+break;
+}
+}
+
+
+2) 发送数据（红色字体为新增代码）
+void SampleApp_SendPeriodicMessage( void ) //周期发送函数
+{
+uint8 data[11]="0123456789";
+// 调用 AF_Da taRequest 将数据无线广播出去，在第一个实验详解里就不重
+复了。
+if ( AF_DataRequest( &SampleApp_Periodic_DstAddr, &SampleApp_epDesc,
+SAMPLEAPP_PERIODIC_CLUSTERID,10,data,&SampleApp_TransID,AF_DISCV_ROUTE,
+AF_DEFAULT_RADIUS ) == afStatus_SUCCESS )
+{
+}
+else
+{
+// Error occurred in request to send.
+}
+}
+
+
+4．实验步骤:
+
+3                                                                     技术工程师: QQ 2357481431
+                                            公司网站：http://www.csgsm.com 店铺：http://520ic.taobao.com/
+                                                                创造奇迹 思索未来             科技共赢！
+1) 选择 CoodinatorEB-Pro, 下载到开发板 A；作为协调器，通过 USB 线跟电脑连接
+2) 选择 EndDeviceEB-Pro, 下载到开发板 B；作为终端设备无线发送数据给协调器
+3) 给两块开发板上电，打开串口调试助手，设为:9600 8N1 ,协调器间隔 5S 会收到终端发过来
+    的数据。此时你可以把终端设备的电源关闭，看电脑是否还能收到数据？自己验证一下吧。
+
+
+
+
+好了，看完实验现象开始分析源码吧.
+一、接收部分：
+接收数据主要工作：
+1) 读取接收到的数据
+2) 把数据通过串口发送给 PC 机
+在 SampleApp.c 中搜索 SampleApp_ProcessEvent，找到如下代码处：
+case AF_INCOMING_MSG_CMD:
+SampleApp_MessageMSGCB ( MSGpkt );
+break;
+其中 SampleApp_MessageMSGCB( MSG pkt );就是接收处理函数。
+void SampleApp_MessageMSGCB( afIncomingMSGPacket_t *pkt ) //接收数据
+{
+uint16 flashTime;
+
+4                                                              技术工程师: QQ 2357481431
+                                     公司网站：http://www.csgsm.com 店铺：http://520ic.taobao.com/
+                                                         创造奇迹 思索未来             科技共赢！
+switch ( pkt->clusterId )
+{
+case SAMPLEAPP_PERIODIC_CLUSTERID:
+HalUARTWrite(0, "Rx:", 3); //提示信息
+HalUARTWrite(0, pkt->cmd.Data, pkt->cmd.DataLength); //输出接收到的数据
+HalUARTWrite(0, "\n", 1); //回车换行
+break;
+｝
+｝
+我们只关心蓝色那行代码，其中红色部分为自己添加内容。
+SAMPLEAPP_PERIODIC_CLUSTERID 这个宏定义是不是有点眼熟？
+没错，这就是我们前面发送函数定义的数据包的 ID 号，它的作用很明显了，如果收到的 ID 号相
+同说明是我们自己定义的周期性广播包。
+所有的数据和信息都在函数传入来的 afIncomingMSGPacket_t *pkt 里面，进入
+afIncomingMSGPacket_t 的定义，它是一个结构
+体，内容如下：
+typedef struct
+{
+osal_event_hdr_t hdr; /* O SAL Message header O SAL 消息头*/
+uint16 groupId; /* Mes sage's group ID - 0 i f not set 消息组 ID */
+uint16 clusterId; /* Messag e's cluster ID 消息族 ID */
+afAddrType_t srcAddr;
+/* Source Ad dress, if endpoint is STUBAPS_INTER_PAN_EP,it' s an InterPAN message 源
+地址类型*/
+
+
+uint16 macDestAddr; /* MAC h eader desti nation short address MAC
+物理地址*/
+uint8 endPoint; /* des tination endpoint MA C 目的端点*/
+uint8 wasBroadcast; /*广播地址*/
+uint8 LinkQuality; /*接收数据帧的链路质量*/
+uint8 correlation; /*接收数据帧的未加工相关值*/
+
+5                                                                   技术工程师: QQ 2357481431
+                                          公司网站：http://www.csgsm.com 店铺：http://520ic.taobao.com/
+                                                              创造奇迹 思索未来             科技共赢！
+int8 rssi; /* The received RF power in unit s dBm 接收的
+射频功率*/
+uint8 SecurityUse; /* deprecated 弃用*/
+uint32 timestamp; /* recei pt timestamp from MA C 收到时间标记*/
+afMSGCommandFormat_t cmd; /* Application Data 应用程序数据*/
+} afIncomingMSGPacket_t; //无线数据包格式结构体
+
+
+那么数据在哪里呢？在红色那行，又是一个结构体，继续进入。
+// Generalized MSG Command Format
+typedef struct
+{
+byte TransSeqNumber;
+uint16 DataLength; // Number of bytes in TransData
+byte *Data;
+} afMSGCommandFormat_t;
+千呼万唤始出来，现在就可以通过程序将数据读出了。通过 osal_memcpy 复制到数据中处理
+了，
+如： osal_memcpy( buf, MSGpkt->cmd.Data,MSGpkt->cmd.DataLength );
+
+
+二、发送部分
+发送部分主要工作：设置发送内容，启动定时器，周期性地发送。同样在
+SampleApp_ProcessEven 函数找到如下代码：
+1. case ZDO_STATE_CHANGE: //当网络状态改变，所有节点都会发生
+2. Sample App_NwkState = (devSt ates_t)(MSGpkt->hdr.s tatus);
+3. if ( / /(SampleApp_NwkState == DEV_ZB_COORD) || / /协议器不用发送所以屏蔽
+4. (Sampl eApp_NwkState == DEV_R OUTER) //路由器
+5. || (Sa mpleApp_NwkState == DEV_END_DEVICE) ) //终端设备
+6.{
+7.// Sta rt sending the period ic message in a regul ar interval.
+8. osal_start_timerEx( SampleApp_TaskID,
+    SAMPLE APP_SEND_PERIODIC_MSG _EVT,
+
+6                                                                     技术工程师: QQ 2357481431
+                                            公司网站：http://www.csgsm.com 店铺：http://520ic.taobao.com/
+                                                                创造奇迹 思索未来             科技共赢！
+    SAMPLE APP_SEND_PERIODIC_MSG _TIMEOUT );
+9. }
+
+
+第 8 行：红色字体标出的为关键代码。osal_start_timerEx 三个参数决定着周期性发送数据的命
+脉。
+我们逐一分析。SampleApp_TaskID： 任务 ID,函数 SampleApp_Init 开头定义了
+SampleApp_TaskID
+= task_id;也就是 SampleApp 初始化的任务 ID 号。
+
+
+SAMPLE APP_AA_PERIODIC_MSG_EV T：
+#define SAMPLEAPP_SEND_PERI ODIC_MSG_EVT 0x0001
+同一个任务下可以有多个事件，这个是事件的编号。我们可以定义自己的事件，但是编号不能重
+复。
+
+
+SAMPLE APP_AA_PERIODIC_MSG_T IMEOUT：
+#define SAMPLEAPP_SEND_PERI ODIC_MSG_TIMEOUT 5000
+事件重复执行的时间。这里以毫秒为单位，所以是 5s,也就是刚刚实验为什么间隔约 5s 收到数据
+的原因。这里可以改成你需要发送的时间间隔。
+
+
+注意：ZDO_STATE_CHANGE 只有当设备网络发生改变后才会触发，所以在此处可做一些初始化
+工作；如果网络一直连接的就不会再次进入这个函数了，只执行 1 次。
+
+
+在同一函数内找到如下代码：
+
+
+//判断 SAMPLEAPP_SEND_PERIODIC_ MSG_EVT 有没有发生，如果有的就执行下面函数
+
+
+1. if ( events & SAMPLEAPP_SEND_PERIODIC_MSG_EVT )
+2. {
+3. // Send the periodic message
+4. SampleApp_SendPeriodicMessage();
+5.// Set up to send message again in normal period (+ a little jitter)
+
+7                                                                     技术工程师: QQ 2357481431
+                                            公司网站：http://www.csgsm.com 店铺：http://520ic.taobao.com/
+                                                                创造奇迹 思索未来             科技共赢！
+6.osal_start_timerEx( SampleA pp_TaskID, SAMPLEAPP_ SEND_PERIODIC_MSG_EVT,
+7.(SAMPLEAPP_SEND_PERIODIC_MSG_TIMEOUT + (osal_rand() & 0x00FF)) );
+8.// return unprocessed event
+9.return (events ^ SAMPLEAPP_ SEND_PERIODIC_MSG_EVT );
+10. }
+
+
+第 4 行：SampleApp_SendPeriodicMessage();是我们发送数据的函数：
+void SampleApp_SendPeriodic Message( void )
+{
+uint8 data[11]="0123456789" ;
+if ( AF_DataRequest( &Samp leApp_Periodic_DstAdd r, &SampleApp_epDesc,
+SAMPLEAPP_PERIO DIC_CLUSTERID, //簇 ID
+10, //发送数据的长度
+data, //数据的缓冲区
+&SampleApp_Tra nsID,
+AF_DISCV_ROUTE,
+AF_DEFAULT_RADIUS ) == afStatus_SUCCESS )
+{
+}
+Else
+{
+// Error occurred in reque st to send.
+}
+}
+
+
+如果想修改发送的字符，只需修改 data 和 len 即可。__
+
+
+
+
+8                                                                  技术工程师: QQ 2357481431
+                                         公司网站：http://www.csgsm.com 店铺：http://520ic.taobao.com/
+                                                             创造奇迹 思索未来             科技共赢！
+9                             技术工程师: QQ 2357481431
+    公司网站：http://www.csgsm.com 店铺：http://520ic.taobao.com/
+                        创造奇迹 思索未来             科技共赢！
+

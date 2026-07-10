@@ -1,0 +1,645 @@
+             1.协议栈工作流程和无线收发控制 LED
+
+1．实验内容
+1）、ZigBee 协议栈简介
+2）、如何使用 ZigBee 协议栈
+3）、ZigBee 协议栈的安装、编译与下载
+4）、协议栈无线收发控制 LED
+5）、协议栈工作流程
+
+
+ 2．实现现象：
+ 协调器、终端上电，组网成功后 D1 灯闪烁
+
+
+                         前言
+
+
+    前面讲了理论和实验都是为这章做铺垫的 ，整个学习中本章的实验是重中之重，也是我们
+以后实际开 发中必须用到的。本套开发板以实战为主，用户 可非常简单、方便的应用到实际产
+品，本公司开发产品也是基于此开发板开发的，去掉了一些华而不实的东西，如 五向按键等，用
+我们的开发板省去自己研究、裁剪没用的资源和代码 ，此项目工作涉及 到软件、硬件、协议等知
+识，并非短时间就可调试好的。
+    那些号称兼容 TI 程序的开发板，其实需要的水平最低，直接用 TI 给的参考设计，制板出来
+就行了；但是真 正想应用到实际当中你就知道，自己裁剪的工作量是蛮大的。你说这年头几家公
+司用 5 向按键、黑白屏(而且是翻新的，他们没修改 Lcd 驱动，只能用 TI 提供的驱动)。以上只
+是有感而发，不说了，只希望您使用后能对我们的工作认可， 我们知足了。
+
+
+    ZigBee 无线传感器网络涉及电子、电路、通信、射频等多学科的知识，这对于入门级学习
+来说， 无形中增加了学习难度，很多读者看协议、射频电路……学了半年甚至更长的时间，但是
+连基本的点对 点通信都无法实现，更别说 ZigBee 网络应用了。基于此原因，本章采用一种新学
+习思路，快速帮大家 理解、使用 ZigBee 协议栈。先进行 ZigBee 无线网络通信的学习和实验，
+有了感性认知后再看 ZigBee 协议栈视频、射频、天线等知识，看完后再实验一遍加深印象，用
+此法会起到事半功倍的效果，经过 多名初学者学习所积累总结出的经验，希望对您有所帮助。
+
+
+1                                                  技术工程师: QQ 2357481431
+                         公司网站：http://www.csgsm.com 店铺：http://520ic.taobao.com/
+                                             创造奇迹 思索未来             科技共赢！
+1.ZigBee 协议栈简介
+    什么是 ZigBee 协议栈呢？它和 ZigBee 协议有什么关系呢?协议是一系列的通信标准，通信
+双方 需要共同按照这一标准进行正常的数据发射和接收。协议 栈是协议的具体实现形式，通俗
+点来理解就 是协议栈是协议和用户之间的一个接口，开发人员通过使用协议栈来使用这个协议
+的，进而实现无线 数据收发。
+
+
+    图 1 展示了 ZigBee 无线网络协议层的架构图。ZigBee 的协议分为两部分，IEEE 802.15.4
+定义了 PHY（物理层）和 MAC（介质访问层）技术规范；ZigBee 联盟定义了 NW K（网络
+层）、APS（应 用程序支持子层）、APL（应 用层）技术规范。ZigBee 协议栈就是将各个层定
+义的协议都集合在一直， 以函数的形式实现，并给用户提供 API(应用层)，用户可以直接调用。
+
+
+
+
+                      图 1 ZigBee 无线网络协议层
+
+
+2.如何使用 ZigBee 协议栈
+    协议栈是协议的实现，可以理解为代码，函数库，供上层应 用调用，协议较底下的层与应用
+是相互独 立的。商业化的协议栈就是给你写好了底层的代码，符合协议标准，提供给你一个功能
+模块 给你调用。你需要关心的就是你的应用逻辑，数 据从哪里到哪里，怎么存储，处理；还有
+系 统里的设 备之间的通信顺序什么的，当你的应用 需要数据通信时，调用组网函数给你组建你
+想要的网络；当你 想从一个设备发数据到另一个设备时，调用无线数据发送函数；当然，接收端
+
+2                                                      技术工程师: QQ 2357481431
+                             公司网站：http://www.csgsm.com 店铺：http://520ic.taobao.com/
+                                                 创造奇迹 思索未来             科技共赢！
+就调用接收函数；当你 的设备没事干的时候 ，你就调用睡眠函数；要干活的时候就调用唤醒函
+数。所以当你做具体应用时， 不需要关心 协议栈是怎么写的，里面的每条代码是什么 意思。除
+非你要做协议研究。每个厂商的协议 栈有区别，也就是函数名称和参数可能有区别，这个要看具
+体的例子、说明文档。
+
+
+    怎么使用 ZigBee 协议栈?举个例子，用户实现一个简单的无线数据通信时的一般步骤：
+    1、组网：调用协议栈的组网函数、加入网络函数，实现网络的建立与节点的加入。
+
+
+    2、发送：发送节点调用协议栈的无线数据发送函数，实现无线数据发送。
+
+
+    3、接收：接收节点调用协议栈的无线数据接收函数，实现无线数据接收。
+
+
+    是不是看上去很简单啊，其实协议栈很多都封装好了，下面我们大概看看无线发送函数：
+
+
+
+
+    1. afStat us_t AF_DataRequest( a fAddrType_t *dstAddr,
+    2.                             endPointDesc _t *srcEP,
+    3.                              uint16 cID,
+    4.                              uint16 len,
+    5.                              uint8 *buf,
+    6.                              uint8 *transI D,
+    7.                               uint8 options ,
+    8.                               uint8 radius )
+
+
+    用户调用该函数即可实现数据的无线数据的发送，此函数中有 8 个参数，用户需要将每个参
+数的含义理解以后，才能熟练使用该函数进行无线数据通信的目的。现在只讲其中最重要的两个
+参数，其它参数不需要死记硬背，以后用多了自然就记住了。
+    4. uint16 len, / /发送数据的长度；
+    5. uint8 *buf, / /指向存放发送数据的缓冲区的指针。
+    至于调用该函数后，如何初始化硬件进行数据发送等工作，用户不需要关心，ZigBee 协议栈
+己经 将所需要的工作做好了，我们只需要调用相应的 API 函数即可，而不必关心具体实现细
+
+3                                                                  技术工程师: QQ 2357481431
+                                         公司网站：http://www.csgsm.com 店铺：http://520ic.taobao.com/
+                                                             创造奇迹 思索未来             科技共赢！
+节。看起来是不 是很简单呢，是不是有动手试试的冲动。先别急还要先安装 ZigBee 协议栈才能
+进行开发调试呢，下面 就动手安装 ZigBee 协议栈吧。
+    3．ZigBee 协议栈的安装、编译与下载
+    解 压《 开发工具 \ZStack-CC2530-2.3.0-1.4.0 协 议 栈安装文件.rar 》; 解压得到.exe 文
+件，双击进行安装，路径你可以选择默认，同样你也可以选择你 想要安装的位置 。也许有人就
+困惑了，装完之后不是应该有个桌 面图标的么？其实所谓的安装协议栈 只是把一些文件解压到
+你安装的目录下。好了，协议栈是安装好了，可是怎么用它呢？ 装了肯定要用啊是吧，别急，我
+们先来看看这个协议栈的目录：
+
+
+
+
+    Compon ents，顾名思义这个是放我们的库的文件夹，里面放了一些我们用到的 ZDO，
+driver，hal， zcl 等库的代码
+    Docume nts，这个不用说大家都知道是放 TI 的开发文档的，里面很多都是讲述协议栈的
+API 的 有空时可以看看
+    Projec ts，这个文件夹放的是 TI 协议栈的例子程序，一个个例子程序都是以一个个 project
+的 形式给我们的，学好这些例子程序里面的一两个，基本你能做事情了。
+    Tools，这个文件夹是放 TI 的例子程序的一些上位机之类的程序，作为工具使用。
+    好了，基本明 白了基本架构之后，我们以一个简单的实验开始 。先掌握一点必要的理论再实
+验效 果比较好。
+
+
+
+
+4                                                          技术工程师: QQ 2357481431
+                                 公司网站：http://www.csgsm.com 店铺：http://520ic.taobao.com/
+                                                     创造奇迹 思索未来             科技共赢！
+4．协议栈无线收发控制 LED
+    打开工程 ：《3.高级篇-zigbee 协议栈应用与组网\1.协议栈工作流程和无线收发控制
+LED\ZStack-CC2530-2.3.0-
+1.4.0\Projects\zstack\Samples\SampleApp\CC2530DB\SampleApp.eww 》
+
+
+    从软件开发专业角度讲建议大家复制工程到非中文目录，因为有些开发环境对中文路径支持
+的不好， 虽然 IAR 支持但在实际工作中你想别人看到你的工程，认为你很专业就照着上面做
+吧。我们演示就不 修改，容易引起大家误会，打开工程如下图：
+
+
+
+
+5                                                              技术工程师: QQ 2357481431
+                                     公司网站：http://www.csgsm.com 店铺：http://520ic.taobao.com/
+                                                         创造奇迹 思索未来             科技共赢！
+                                     App：应用层目录，这是用户创建各种不同
+                                     工程的区域，在这个目录中包含了应用层的
+                                     内容和这个项目的主要内容。
+                                      HAL：硬件层目录，包含有与硬件相关的配
+                                     置和驱动及操作函数。
+                                     MAC：MAC 层目录，包含了 MAC 层的参
+                                     数配 置文件及其 MAC 的 LIB 库的函数接口
+                                     文 件。
+                                     MT：实现通过串口可控制各层，并与各层
+                                     进 行直接交互
+                                     NWK：网络层目录，包含网络层配置参数
+                                     文 件网络层库的函数接口文件及 APS 层库
+                                     的函数接口。
+                                      OSAL：协议栈的操作系统。
+                                      P rofile： Application framework 应用框
+                                     架层目录，包含 AF 层处理函数文件。应用
+                                     框架层是应用程序和 APS 层的无线数据 接
+                                     口。
+                                     Security：安全层目录，包含安全层处理函
+                                     数，比如加密函数等
+                                     Services：地址处理函数目录，包括地址
+                                     模式的定义及地址处理函数。
+                                      Tools：工程配置目录，包括空间划分及
+                                     Z-Stack 相关配置信息。
+                                      ZDO：ZDO 目录
+                                     ZMac：MAC 层目录，包括 MAC 层参数配
+置 及 MAC 层 LIB 库函数回调处理函数。
+    ZMain：主函数目录，包括入口函数及硬件 配置文件。
+    Output：输出文件目录，由 IAR IDE 自动 生成。
+
+
+
+6                                                       技术工程师: QQ 2357481431
+                              公司网站：http://www.csgsm.com 店铺：http://520ic.taobao.com/
+                                                  创造奇迹 思索未来             科技共赢！
+     带协议栈的工程怎么这么多文件夹和文件，都有什么用啊？现阶段大家只要带着这个疑问照
+着做实验就行了，后面实验接触多了自然就懂了。
+     1）. 编译协议器的程序，在 Workspace 下拉框中选择“CoordinatorEB-Pro”，在工程
+名上点 右键选择”Rebuild All”，没错误提示再下载到开发板当中。尽量教大家用一些快捷方
+法。
+
+
+     2）.编译终端设备的程序选择“EndDeviceEB-Pro”编译下载即可。
+
+
+
+
+     两个 zigbee 节点都下载好后，分别上电看效果吧。协调器、终端上电，组网成功后 D1 灯
+闪烁。 看完后是不是在想怎么实现的？下面我就带着大家分析协议栈工作流程：
+
+
+
+
+7                                                      技术工程师: QQ 2357481431
+                             公司网站：http://www.csgsm.com 店铺：http://520ic.taobao.com/
+                                                 创造奇迹 思索未来             科技共赢！
+    1) zigbee 工作流程:
+
+
+
+
+    看源码推荐大家使用 Source_Insight，十分强大的工具，从事软件必备软件，除非你想做菜
+鸟， 具体使用请参考《zigbee 开发板\相关资料\Zigbee 参考资料\ Source Insight 使用教
+程.pdf》。
+    下面列出实验中 涉及到比较重要的函数进行详解，由于是带协议 栈第一个实验，我们对源码
+也进行注释，方 便习惯看源码的同志学习。我建议大家先看看下 面的文章，再阅读一次源码加深
+印象，后面 的例子结构基本相 同，所以学好此实验，再做后 面的实验就得心应手了。用户自己
+添加的应用任务程序在 Zstack 中的 。
+    调用过程： main()---> osal_init_system()---> osalInitTasks()---> SampleApp_Init()
+    下面我们就先从 main()函数开始吧。
+
+
+    提示：如果你第一次接触 ZStack，第一个实验的代码看注释只须大概知道它们是做什么
+的，有点印象 就行了，后面实验会徐徐渐进，慢慢带领大家搞懂整个流程和代码的。如果刚开始
+就啃代码，不但效率 低而且信心受损。
+
+
+    2) 打开 ZMain.c 找到 main 函数
+    int main( void )
+    {
+
+8                                                                技术工程师: QQ 2357481431
+                                       公司网站：http://www.csgsm.com 店铺：http://520ic.taobao.com/
+                                                           创造奇迹 思索未来             科技共赢！
+     osal_int_disable( INTS_ALL ); //关闭所有中断
+     HAL_BOARD_INIT(); //初始化系统时钟
+     zmain_vdd_check(); //检查芯片电压是否正常
+     InitBoard( OB_COLD ); / /初始化 I/O ，LED 、Timer 等
+     HalDriverInit(); //初始化芯片各硬件模块
+     osal_nv_init( NULL ); / /初始化 Flash 存储器
+     ZMacInit(); //初始化 MAC 层
+     zmain_ext_addr(); //确定 IEEE 64 位地址
+     zgInit(); //初始化非易失变量
+     #ifndef NONWK // Since the AF isn't a task, call it's initialization routine
+       afInit();
+      #endif
+      osal_in it_system(); //初始化操作系统
+      osal_int_enable( INTS_ALL ); //使能全部中断
+      InitBoard( OB_READY ); //最终板载初始化
+     zmain_dev_info(); //显示设备信息
+     #ifdef LCD_SUPPORTED
+        zmain_lcd_init(); //初始化 LCD
+     #endif
+     #ifdef WDT_IN_PM1 /* If WDT is used, this is a good place to enable it. */
+       WatchDogEnable( WDTIMX );
+      #endif
+     osal_st art_system();// No Re turn from here 执行操作系统，进去后不会返回
+      return 0; // Shouldn't get here.
+     } // main()
+
+
+    看了上面的代码后，可能感觉很多函数不认识。没关系刚开始大概了解流程即可，main 函数
+先执行初始化工作，包括硬件、网络层、任务等的初始化。然后执行 osal_start_system(); 操作
+系统。进去后可不会回来了。
+    在这里，我们重点了解 2 个函数：
+    初始化操作系统 osal_i nit_system();
+
+9                                                                    技术工程师: QQ 2357481431
+                                           公司网站：http://www.csgsm.com 店铺：http://520ic.taobao.com/
+                                                               创造奇迹 思索未来             科技共赢！
+       运行操作系统 osal_s tart_system();
+
+
+       3) 先来看 osal_init_system();系统初始化函 数，进入函数。如果用 IAR 看代码可在函数
+     名上单击右键 ——go to definitio n of…，便可以进入函数。发现里面有 6 个初始化函
+     数，这里我们只关心 osalInitTasks(); 任务初始化函数，继续由该函数进入。
+      void osalIn itTasks( void )
+      {
+       uint8 taskID = 0; // 分配内存，返回指向缓冲区的指针
+      tasksEvents = (uint16 *)osal_mem_alloc( sizeof( uint16 ) * tasksCnt);
+      // 设置所分配的内存空间单元值为 0
+      osal_memset( tasksEvents, 0, (sizeof( uint16 ) * tasksCnt));
+      // 任务优先 级由高向低依次排列，高优先级对应 taskID 的值反而小
+      macTaskInit( taskID++ ); //macT askInit(0) ，用户不需考虑
+      nwk_init( taskID++ ); //nwk_ init(1)，用户不需考虑
+      Hal_Init( taskID++ ); //Hal_I nit(2) ，用户需考虑
+      #if defined( MT_TASK ) //如果定义 MT_TASK 则调用 MT_TaskIn it（）
+          MT_TaskInit( taskID++ );
+      #endif
+      APS_Init( taskID++ ); //APS_I nit(3) ，用户不需考虑
+      #if defined ( ZIGBEE_FRAGMENTATION )
+      APSF_Init( taskID++ );
+      #endif ZDApp_Init( taskID++ ); //ZDApp _Init(4) ，用户需考虑
+      #if defined ( ZIGBEE_FREQ_AGILITY ) || defined ( ZIGBEE_PANID_CONFLICT )
+      ZDNwkMgr_Init( taskID++ );
+      #endif //用户 创建的任务
+      SampleA pp_Init( taskID ); / / SampleApp_Init _Init (5)，用户需考虑。重要!
+
+
+            函数对 taskID 进行初始化，每初始化一个，taskI D++。大家看到了注释后面有些写
+      着用户需要考虑， 有些 则写着用户不需考虑。没错，需要考虑的用户可 以根据自己的硬
+      件平台或者其他设置，而写着不需考虑 的也是不能修改的。
+
+
+
+10                                                                    技术工程师: QQ 2357481431
+                                            公司网站：http://www.csgsm.com 店铺：http://520ic.taobao.com/
+                                                                创造奇迹 思索未来             科技共赢！
+         TI 公司协议栈已完成。Samp leApp_Init()是我们 应 用 协 议 栈 例 程 的 必 要 函
+     数 ， 用 户 通 常 在 这 里 初 始 化 自 己 的 东 西 。 至 此 ，osal_i nit_system();大概了
+     解完毕。
+
+
+         4) 接下来看第二个函数 osal_start_system( );运行操作系统。同样用 go to
+     definition 的 方法进入该函数。
+
+
+     void osal_st art_system( void )
+     {
+         #if !defined ( ZBIT ) && !defined ( UBIT )
+         for(;;) // Forever Loop
+         #endif
+         {
+         uint8 idx = 0;
+
+
+         osalTimeUpdate(); //扫描哪个事 件被触发了，然后置相应的标志位
+         Hal_ProcessPoll(); //轮询 TIMER 与 UART
+
+
+         do {
+             if (tasksEvents[idx]) // Tas k is highest priorit y that is ready.
+             {
+                 break; //得到待处理 的最高优先级任务索引号 idx
+                 }
+         } while (++idx < tasksCnt);
+         if (idx < tasksCnt)
+         {
+         uint16 events;
+         halIntState_t intState;
+         HAL_ENTER_CRITICAL_SECTION(intState);// 进入临界区,保护
+         events = tasksEvents[idx]; //提取需要处理的任务中的事件
+         tasksEvents[idx] = 0; //清除本次任 务的事件
+
+11                                                                     技术工程师: QQ 2357481431
+                                             公司网站：http://www.csgsm.com 店铺：http://520ic.taobao.com/
+                                                                 创造奇迹 思索未来             科技共赢！
+           HAL_EXIT_CRITICAL_SECTION(intState); // 退出临界区
+           events = (tasksArr[idx])( idx, events );//通过指针调用任务处理函数，关键
+           HAL_ENTER_CRITICAL_SECTION(intState); //进入临界区
+           tasksEvents[idx] |= events;
+            / / 保存未处理的事件 Add back unprocessed events to the current task.
+           HAL_EXIT_CRITICAL_SECTION(intState); // 退出临 界区
+           }
+            #if defined( POWER_SAVING )
+           else // Complete pass through all task events with no activity
+           {
+           osal_pwrmgr_powerconserve(); // Put the processor/system into sleep }
+               #endif
+           }
+     }
+               我 们看一下 events = tasksEvents[idx]; 进入 tas ksEvents[idx]数 组定义 ，发现恰
+         好是 osalInitTasks()函数里面分配空间初始化过的 tasksEven ts。而且 taskID 一一对
+         应。这就 是初始化与调用的关系。taskID 把任务联系起来了。
+
+
+           5) Sample App_Init()用户应用任务初始化函数
+     void SampleApp_Init( uint8 task_id )
+     {
+         SampleApp_TaskID = task_id;
+         //osal 分配的任务 ID 随着用户添加任务的增多而改变
+         SampleApp_NwkState = DEV_INIT;
+         //设备状态设 定为 ZDO 层中定义的初始化状态、初始化应用设备的网络类型，设备类型
+         的改变都要产生一个事件—ZD O_STATE_CHANGE，从字面理解为 ZDO 状态发生了改
+         变。所以在设备初始化的时候一定要 把它初始化为什么状态都没有。那么它就 要去检测
+         整个环境，看是否能重新建立或者加入存在的网络。但是有一种情况例外，就是当 NV_
+         RESTORE 被设置的候（NV_RESTORE 是 把信息保存在非易失存储器中），那么当设备
+         断电或 者某种意外重启时，由于网络状态存储在非易失 存储器中，那么此时就只需要恢
+
+
+
+12                                                                    技术工程师: QQ 2357481431
+                                            公司网站：http://www.csgsm.com 店铺：http://520ic.taobao.com/
+                                                                创造奇迹 思索未来             科技共赢！
+     复其网络状 态，而不需要重新建立或者加入网络了.这里需要设置 NV_RESTORE 宏定
+     义。
+     SampleApp_TransID = 0; //消息发送 I D（多消息时有顺序之分）
+     #if defined ( BUILD_ALL_DEVICES )
+     if ( readCoordinatorJumper() )
+            zgDeviceLogicalType = ZG_DEVICETYPE_COORDINATOR;
+     else
+            zgDeviceLogicalType = ZG_DEVICETYPE_ROUTER;
+     #endif // BUILD_ALL_DEVICES
+     //该段的意思是，如 果设置了 HOLD_AUTO_START 宏定义，将会在启动芯片的时候会
+     暂停启动 流程，只有外部触发以后才会启动芯片。其实就是需要一个按钮触发它的启动
+     流程。
+     #if defined ( HOLD_AUTO_START )
+            ZDOInitDevice(0);
+     #endif //设置发送数据的方式和目的地址寻址模式
+     //发送模式:广播发送
+     SampleApp_Periodic_DstAddr.addrMode = (afAddrMode_t)AddrBroadcast;
+     //广播
+     SampleApp_Periodic_DstAddr.endPoint = SAMPLEAPP_ENDPOINT;
+     //指定端点号
+     SampleApp_Periodic_DstAddr.addr.shortAddr = 0xFFFF;
+     // 指定目的网络地址为广播地址
+     //发送模式:组播发送 Setup for the flash command's destination address - Group 1
+     SampleApp_Flash_DstAddr.addrMode = (afAddrMode_t)afAddrGroup; //组寻址
+     SampleApp_Flash_DstAddr.endPoint = SAMPLEAPP_ENDPOINT; //指定端点号
+     SampleApp_Flash_DstAddr.addr.shortAddr = SAMPLEAPP_FLASH_GROUP; //组号
+     0 x0001
+     //定义本设 备用来通信的 APS 层端点描述符
+     SampleApp_epDesc.endPoint = SAMPLEAPP_ENDPOINT;
+     SampleApp_epDesc.task_id = &SampleApp_TaskID; //SampleApp 描述符的任务 ID
+
+
+
+13                                                                 技术工程师: QQ 2357481431
+                                         公司网站：http://www.csgsm.com 店铺：http://520ic.taobao.com/
+                                                             创造奇迹 思索未来             科技共赢！
+     SampleApp_epDesc.simpleDesc =
+                 (SimpleDescriptionFormat_t *)&SampleApp_SimpleDesc;
+     //SampleApp 简单描述符
+     SampleApp_epDesc.latencyReq = noLatencyReqs; //延时策 略
+     //向 AF 层登记描述符, 登记 endpoint description 到 AF,要对该应用进行初始化并在 AF
+     进行登记，告诉 应用层有这么一个 EP 已经开通可以使用，那么下层要是有关于该应用的信
+     息或者应用要对下层做哪些操作，就 自动得到下层的配合
+     afRegister( &SampleApp_epDesc ); // 登记所有 的按键事件
+     RegisterForKeys( SampleApp_TaskID );
+
+
+     // By default, all devices start out in Group 1
+     SampleApp_Group.ID = 0x0001; //组号
+     osal_memcpy( SampleApp_Group.name, "Group 1", 7 ); //设定组 名
+     aps_AddGroup( SAMPLEAPP_ENDPOINT, &SampleApp_Group );
+     //把该组登 记添加到 APS 中
+     #if defined ( LCD_SUPPORTED )
+               HalLcdWriteString( "SampleApp", HAL_LCD_LINE_1 );
+               //如果支持 LCD，显示提示信息
+      #endif }
+
+
+      6) Sample App_ProcessEvent() 用户应 用任务的事件处理函数
+
+
+      uint16 SampleApp_ProcessEvent( uint8 task_id, uint16 events )
+      {
+          afIncomingMSGPacket_t *MSGpkt;
+          (void)task_id; // Intentionally unreferenced parameter
+
+
+          if ( events & SYS_EVENT_MSG ) //接收系统消息再进行判断
+          {
+          //接收属于本应用任务 SampleApp 的消息，以 SampleApp_TaskID 标记
+
+
+
+14                                                                     技术工程师: QQ 2357481431
+                                             公司网站：http://www.csgsm.com 店铺：http://520ic.taobao.com/
+                                                                 创造奇迹 思索未来             科技共赢！
+     MSGpkt = (afIncomingMSGPacket_t *)osal_msg_receive( SampleApp_TaskID );
+     while ( MSGpkt )
+     {
+         switch ( MSGpkt->hdr.event )
+         {
+         // Received when a key is pressed
+         case KEY_CHANGE://按键事件
+              SampleApp_HandleKeys( ((keyChange_t *)MSGpkt)->state, ((keyChange_t
+     *)MSGpkt)->keys );
+         break;
+         // Received when a messages is received (OTA) for this endpoint
+         case AF_INCOMING_MSG_CMD:
+         //接收数据事件,调用函数 AF_DataRequest()接收数据
+         SampleApp_MessageMSGCB( MSGpkt );
+         //调用回调函数对收到的数据进行处理
+         break;
+         // Received whenever the device changes state in the network
+         case ZDO_STATE_CHANGE:
+         //只要网络状态发生改变，就通过 ZDO_STATE_CHANGE 事件通知所有的任务。同时
+     完成对协调器，路由器，终端的设置
+         SampleApp_NwkState = (devStates_t)(MSGpkt->hdr.status);
+         //if ( (SampleApp_NwkState == DEV_ZB_COORD)
+         //实验中协调器只接收数据所以取消发送事件
+         if ( (SampleApp_NwkState == DEV_ROUTER) || (SampleApp_NwkState ==
+     DEV_END_DEVICE) )
+         {
+             //这个定时器只是为发送周期信息开启的，设备启动初始化后从这里开始触发第一个周
+     期信息的发送，然 后周而复始下去。
+         osal_start_timerEx( SampleApp_TaskID,
+         SAMPLEAPP_SEND_PERIODIC_MSG_EVT,
+         SAMPLEAPP_SEND_PERIODIC_MSG_TIMEOUT );
+
+15                                                                     技术工程师: QQ 2357481431
+                                             公司网站：http://www.csgsm.com 店铺：http://520ic.taobao.com/
+                                                                 创造奇迹 思索未来             科技共赢！
+            }
+            else
+             {
+            // Device is no longer in the network
+             }
+             break;
+            default:
+            break;
+            }
+             // Release the memory
+             //事件处理完了，释放消息占用的内存
+            osal_msg_deallocate( (uint8 *)MSGpkt );
+            //指针指向下一个放在缓冲区的待处理的事件，返回 while ( MSGpkt )重新处理
+     事件，直到缓冲区没有等 待处理事件为止
+             MSGpkt = (afIncomingMSGPacket_t
+     *)osal_msg_receive( SampleApp_TaskID );
+             }
+             // return unprocessed events //返回未处理的事件
+             return (events ^ SYS_EVENT_MSG); }
+             // Send a message out - This event is generated by a timer
+             // (setup in SampleApp_Init()).
+            if ( events & SAMPLEAPP_SEND_PERIODIC_MSG_EVT )
+             {
+             //处理周期性事件，利用 SampleApp_SendPeriodicMessage()处理完当前的
+     周期性事件，然后启动定时器 开启下一个周期性事情，这样一种循环下去，也即是上面
+     说的周期性事件了，可以做为传感器定时采集、上传任务
+             SampleApp_SendPeriodicMessage();
+             // Setup to send message again in normal period (+ a little jitter)
+
+
+            osal_start_timerEx(SampleApp_TaskID,SAMPLEAPP_SEND_PERIODIC_MSG
+     _EVT, (SAMPLEAPP_SEND_PERIODIC_MSG_TIMEOUT + (osal_rand() & 0x00FF)) );
+
+16                                                                技术工程师: QQ 2357481431
+                                        公司网站：http://www.csgsm.com 店铺：http://520ic.taobao.com/
+                                                            创造奇迹 思索未来             科技共赢！
+         // return unprocessed events 返回未处理的事件
+         return (events ^ SAMPLEAPP_SEND_PERIODIC_MSG_EVT);
+
+
+     } // Discard unknown events
+
+
+     return 0;
+     }
+
+
+     7) 分析接收数据 函数 SampleApp_MessageMSGCB
+     //接收数据，参数为接收到的数据
+     void SampleApp_MessageMSGCB( afIncomingMSGPacket_t *pkt )
+     {
+     uint16 flashTime;
+     byte buf[3];
+     switch ( pkt->clusterId )
+     //判断簇 ID
+     { case SAMPLEAPP_PERIODIC_CLUSTERID:
+     //收到广播数据
+     osal_memset(buf, 0 , 3);
+     osal_memcpy(buf, pkt->cmd.Data, 2);
+     //复制数据到缓冲区中
+
+
+     if(buf[0]=='D' && buf[1]=='1')
+     //判断收到的数据是否为“D1”
+     {
+     HalLedBlink(HAL_LED_1, 0, 50, 500);
+     //如果是则 Led1 间隔 500ms 闪烁
+     #if defined(ZDO_COORDINATOR)
+     //协调器收到"D1"后,返回"D1"给终端，让终端 Led1 也闪烁
+     SampleApp_SendPeriodicMessage();
+
+17                                                         技术工程师: QQ 2357481431
+                                 公司网站：http://www.csgsm.com 店铺：http://520ic.taobao.com/
+                                                     创造奇迹 思索未来             科技共赢！
+     #endif
+     }
+     else
+     {
+     HalLedSet(HAL_LED_1, HAL_LED_MODE_ON);
+     }
+     break;
+     case SAMPLEAPP_FLASH_CLUSTERID: //收到组播数据
+         flashTime = BUILD_UINT16(pkt->cmd.Data[1], pkt->cmd.Data[2] );
+         HalLedBlink( HAL_LED_4, 4, 50, (flashTime / 4) );
+         break;
+         }
+     }
+
+
+     8) 分析发送周期信息 SampleApp_SendPerio dicMessage()
+     void SampleApp_SendPeriodicMessage( void )
+     {
+     byte SendData[3]="D1";
+     // 调用 AF_DataRequest 将数据无线广播出去
+     if( AF_DataRequest( &SampleApp_Periodic_DstAddr,
+     &SampleApp_epDesc,
+     SAMPLEAPP_PERIODIC_CLUSTERID,
+     2,
+     SendData,
+     &SampleApp_TransID,
+     AF_DISCV_ROUTE,
+     AF_DEFAULT_RADIUS ) == afStatus_SUCCESS )
+     {
+     } else
+     {
+     HalLedSet(HAL_LED_1, HAL_LED_MODE_ON);
+
+18                                                           技术工程师: QQ 2357481431
+                                   公司网站：http://www.csgsm.com 店铺：http://520ic.taobao.com/
+                                                       创造奇迹 思索未来             科技共赢！
+           // Error occurred in request to send.
+          }
+          }
+
+
+          9) AF_DataRequest 发送函数
+          AF_DataRequest( &SampleApp_Periodic_DstAddr,
+          //发送目的地址＋端点地址和传送模式
+          &SampleApp_epDesc,
+           //源(答复或确认)终端的描述（比如操作系统中任务 ID 等）源
+          EP SAMPLEAPP_PERIODIC_CLUSTERID,
+          //被 Profile 指定的有效的集群号
+           2, // 发送数据长度
+          SendData,// 发送数据缓冲区
+          &SampleApp_TransID,
+          // 任务 ID 号
+          AF_DISCV_ROUTE,
+          // 有效位掩码的发送选项
+          AF_DEFAULT_RADIUS )
+          //传送跳数，通常设置为 AF_DEFAULT_RADIUS
+       好了，第一次就讲这么多吧，内容很多但非常重要，最好理解后再去做后面的实现，
+     打好坚实的基础后，再去看后面的实验相对容易很多。
+
+
+     3．实验步骤
+     1）选择 CoodinatorEB-Pro, 下载到开发板 A；作为协调器
+     2）选择 EndDeviceEB-Pro, 下载到开发板 B；作为终端设备
+     3）给两块开发板上电，通过观察 D3 来判断组网是否成功，协调器 D3 熄灭说明组网成
+     功，当终端 D3 熄灭时说明连网成功，请观察 Led1 灯的变化。
+
+
+
+
+19                                                              技术工程师: QQ 2357481431
+                                      公司网站：http://www.csgsm.com 店铺：http://520ic.taobao.com/
+                                                          创造奇迹 思索未来             科技共赢！
+

@@ -1,0 +1,14 @@
+{
+  "description": "CC2530/STM32 air monitor mini program",
+  "miniprogramRoot": "miniprogram/",
+  "compileType": "miniprogram",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "postcss": true,
+    "minified": false
+  },
+  "appid": "wx44068f33cecdc4ca",
+  "projectname": "air-monitor-applet",
+  "condition": {}
+}

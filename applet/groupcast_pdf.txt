@@ -1,0 +1,155 @@
+                        4.组播组网-多终端控制协调器 LED
+1．实验内容
+1) 实验多终端通讯
+2) 实现组播组网通讯， 协调器不响应其它组发过来的数据
+3) 掌握 Led 开关
+     提示：由于组播组网需要三个节点才能真正完成此实验，一个协调器，两个终端。如果只有
+两个节点就只能完成部分内容了，但是没关系多一个节点也就是多一个终端而已。其实代码并不
+复杂，看看代码也就清楚组播组网是怎么回事了。
+
+
+2．实现现象
+     三个节点，一个节点做协调器，另外两个节点做终端。按终端 S1 键时，协调器 Led2 状态改
+变同时终端自身的 Led2 状态也改变，提示发送成功。修改其中一个终端的组编号，编译下载
+后，按此终端 S1 键时，此时看协调器 Led2 状态是否会改变。
+
+
+3．实验详解
+     打开《3.高级篇-zigbee 协议栈应用与组网\4.组播组网-多终端控制协调器 LED\ZStack-
+CC2530-2.3.0-1.4.0\Projects\zstack\Samples\SampleApp\CC2530DB》 工程。
+
+
+     由于此实验中就是基于 TI 的 SampleApp 修改的，由于 SampleApp 本身就有组播组网的代
+码，我们只需修改小部分代码就可实现实验的功能了，现在告诉大家怎么修改。
+
+
+1) 在全局变量区定义一个全局变量，用来保存当前 Led 的状态
+/*********************************************************************
+* GLOBAL VARIABLES
+*/
+uint8 LedState = 0; //保存当前 Led 的状态
+2) 在 SampleApp_ProcessEven 函数找到如下代码：
+
+
+1. case ZDO_STATE_CHANGE: //当网络状态改变，所有节点都会发生
+2. SampleApp_NwkSta te = (devStates_t)(MS Gpkt->hdr.status);
+3. if ( (SampleApp_ NwkState == DEV_ZB_COORD ) //协议器不用发送所以屏蔽
+1                                                                     技术工程师: QQ 2357481431
+                                            公司网站：http://www.csgsm.com 店铺：http://520ic.taobao.com/
+                                                                创造奇迹 思索未来             科技共赢！
+4. || (SampleApp_Nw kState == DEV_ROUTER) //路由器
+5. || (SampleApp_Nw kState == DEV_END_DEVI CE) ) //终端设备
+6. {
+7. // Start sending the periodic message in a regular interval .
+8. //osal_start_tim erEx( SampleApp_TaskID ,
+//SAMPLEAPP_SEND _PERIODIC_MSG_EVT,
+//SAMPLEAPP_SEND _PERIODIC_MSG_TIMEOUT );
+9. }
+注释 osal _start_timerEx 这行代码，此实验没有周期性事件。修改后如红色代码所示。
+
+
+
+
+3) 找到按键处理函数 SampleApp_HandleKeys
+void SampleApp_HandleKeys( uint8 shift, uint8 keys )
+{
+(void )shift; // Intentionaly unreferenced parameter
+
+
+//判断 S1 按键是否被按下,由于 TI 用的 5 向按键，和我们的开发板 IO 有所不同
+if ( keys & HAL_KEY_SW_6 )
+{
+#if defined(ZDO_COORDINATOR ) //协调器只接收数据
+#else //路由器和终端才发送数据
+SampleApp_SendFlashMessage(0); //以组播组网方式发数据
+#endi f
+}
+if ( keys & HAL_KEY_SW_1 ) //判断 S2 按键是否被按下
+{
+/* The Flashr Command is s ent to Group 1.
+* This key toggles this device in and out of group 1.
+* If this device doesn't belong to group 1, t his application
+* will not receive the F lash command sent to group 1.
+*/
+
+2                                                                     技术工程师: QQ 2357481431
+                                            公司网站：http://www.csgsm.com 店铺：http://520ic.taobao.com/
+                                                                创造奇迹 思索未来             科技共赢！
+aps_Group_t *grp;
+//查找 SAMPLEAPP_ENDPOINT 端点是否加入了以 SAMPLEAPP_FLASH_GROUP 为组 ID 的
+组
+grp = aps_FindGroup( SAMPLEAPP_ENDPOINT, SAMPLEAPP_FLASH_GROUP );
+if ( grp )
+{
+// Remove from the group
+aps_RemoveGroup( SAMPLEAP P_ENDPOINT, SAMPLEAPP _FLASH_GROUP );//退出组
+}
+els e
+{
+// Add to the flash group
+aps_AddGroup( SAMPLEAPP_ ENDPOINT, &SampleApp_Group ); //加入组
+}
+}
+}
+
+
+4) 接收数据找到 SampleApp_MessageMSGCB 函数
+void SampleApp_MessageMSGCB( afIncomingMSGPacket_t *pkt ) //接收数据
+{
+uint8 data;
+switch ( pkt->clusterId )
+{
+case SAMPLEAPP_PERIODIC_CLUSTERID:
+break;
+case SAMPLEAPP_FLASH_CLUSTERID:
+data = (uint8)pkt->cmd.Data[0]; //根据接收到的数据改变 Led2 的亮灭
+if(data == 0)
+HalLedSet(HAL_LED_2, HAL_LED_MODE_OFF);
+else
+HalLedSet(HAL_LED_2, HAL_LED_MODE_ON);
+
+3                                                              技术工程师: QQ 2357481431
+                                     公司网站：http://www.csgsm.com 店铺：http://520ic.taobao.com/
+                                                         创造奇迹 思索未来             科技共赢！
+break;
+}
+}
+
+
+5) 组播组网发送数据找到 SampleApp_SendFlashMessage 函数
+void SampleApp_SendFlashMessage( uint16 flashTime )
+{
+LedState = ~LedState; //Led 状态取反
+if ( AF_DataRequest( &SampleApp_Flash_DstAddr, &SampleApp_epDesc,
+SAMPLEAPP_FLASH_CLUSTERID,1,&LedState,&SampleApp_TransID,AF_DISCV_ROUTE,
+AF_DEFAULT_RADIUS ) == afStatus_SUCCESS )
+{
+if(LedState == 0) //切换自身状态提示用户操作成功
+HalLedSet(HAL_LED_2, HAL_LED_MODE_ON);
+else
+HalLedSet(HAL_LED_2, HAL_LED_MODE_OFF);
+}
+else
+{
+// Error occurred in request to send.
+}
+}
+
+
+
+
+4                                                                 技术工程师: QQ 2357481431
+                                        公司网站：http://www.csgsm.com 店铺：http://520ic.taobao.com/
+                                                            创造奇迹 思索未来             科技共赢！
+4．实验结果
+     左边 2 个是终端，下载好了程序。右边是协调器，也下载好了程序。我们通过左边的 2 个终
+端，按终端 S1 键时，协调器 Led2 状态改变，同时终端自身的 Led2 状态也改变，提示发送成
+功。
+
+
+
+
+5                                                  技术工程师: QQ 2357481431
+                         公司网站：http://www.csgsm.com 店铺：http://520ic.taobao.com/
+                                             创造奇迹 思索未来             科技共赢！
+

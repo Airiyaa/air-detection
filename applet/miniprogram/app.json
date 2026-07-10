@@ -1,0 +1,13 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "双终端监测",
+    "navigationBarBackgroundColor": "#eef6fb",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#eef6fb"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

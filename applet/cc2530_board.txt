@@ -1,0 +1,164 @@
+                                                                                                                   +3V
+                                                                                                                                                                          +3V
+
+
+
+                                                                              R21 1kΩ
+                                                                                                 1kΩ
+
+                                                                                                               R10 1kΩ           R11 1kΩ      R12 1kΩ
+                                                                                                                                                                                                                                +5V H2
+                                                                                                                                                                                R17
+                                                                                                                                                                                                                                    1
+                                                                                                                                                                                10kΩ                                      P01         1
+                                                                                                                                                                                                                                    2
+                                                                                                 R9                                                                                                                                 3
+                                                                                                                                                                                                                                      2
+                                                                                                                                                                P07                                            R22                    3
+                                                                                          LED1          LED2              LED3             LED4          LED5                    R16                                                4
+                                                                                                                                                                                                                                      4
+                                                                                                                                                                                                               10kΩ
+
+                                                                                                                                                                                                   P00
+                                                                                                                                                                                                               R23
+                                                                                  P14             P01              P10               P11                                                                       20kΩ
+                                                                                                                                                GND
+                                                                                                                                                                          GND
+              +3V
+
+
+       R18                                                                                                                                                                                                                  GND
+       10kΩ         U8       DHT11
+                    1
+       P20            VDD
+                    2
+                      DATA
+                    3                                                                                                                                                                                                                                               +3V
+                      NC                                                                                                                                                                            P06
+                    4                                                                                                                                                                                                 1         2
+                      GND                                                                                                                                                                                                                 SW5
+                                                                                                                                                                                                                      3         4                                         R3               +3V                      +3V
+              GND                                                                                                                                                                                                                                                         10kΩ
+                                                                         GND                                                                                                                                              5 5
+                                                                                                                                                                +3V
+                                                                                                                                                                                                                          6 6                                                                    R1                       R2
+                                                                                                                                                                                                                                                                          R4                     10kΩ                     10kΩ
+                                                                                                                                                                      R8
+                                                                                                                                                                                                                                                                          10kΩ
+                                                                                                                                                                      10kΩ
+                                                                                                                                                                                                    1          2                      1         2                                P15                    P16
+              GND                                                       C7               U1                                                                                                                                                         SW4
+                                 +3V                                                                                                                                                                               SW3                                                    R5
+                    P1                                                  22uF                                                                                                                        3          4                      3         4                                          SW1                      SW2
+                                                                                        1                           24 RESET                                                                                                                                                           1         2              1         2
+                                                                                          GND                RESET                                                                                       5 5                              5 5                             10kΩ
+                                                                                                                    23 P00
+                                                        +3V
+                    1       2                                                           2
+       P22                        P21                                   P22               VCC                  P0.0                                             RST                                      6 6                              6 6
+                    3       4                                                           3                           22 P01                                  1         2                                                                                                                3         4              3         4
+                                                                        P21               P2.2   E18-MS1-PCB   P0.1
+                    5       6                                                           4                           21 TXD                                                                                                                                                R6               5 5                      5 5
+      RESET                                                             P20               P2.1                 P0.2
+                    7       8                                                           5                           20 RXD                                  3         4                                                                                                                    6 6                      6 6
+                                                                                          P2.0                 P0.3                                                                                                   1         2                                         10kΩ
+                    9      10
+                                                                        P17             6                           19 TXD1                                     5 5                                                                 SW6
+                                                                                          P1.7                 P0.4
+                                                                        P16             7                           18 RXD1                                     6 6
+                                                                                          P1.6                 P0.5                                                                                                   3         4
+                                                                                        8                           17 P06                                                                                                                                                R7
+                                                                                          NC   9
+                                                                                              10 NC
+                                                                                                 P1.5          P0.6                                                                                                       5 5                                                              GND                      GND
+                                                                                              11
+                                                                                              12
+                                                                                              13
+                                                                                                 P1.4
+                                                                                                 P1.3                                                                                                                     6 6                                             10kΩ
+                                                                                              14 P1.2
+                                                                                              15
+                                                                                              16
+                                                                                                 P1.1
+                                                                                                 P1.0
+                                                                                                 P0.7                                                           GND
+                                                                                                 P15
+                                                                                                 P14
+                                                                                                 P13
+                                                                                                 P12
+                                                                                                 P11
+                                                                                                 P10
+                                                                                                 P07
+                                                                                                                                                                                                                                                                    GND
+
+
+
+
+                                                                                                                                                                                +5V
+                                                                                           U9 CH340G                     +3V
+USB1                +5V
+                                           GND
+                                                                                          1           16
+      VCC 1                                                              TXD              2
+                                                                                            GND  VCC
+                                                                                                      15                                                                                  BUZZER1
+                    UD-
+        D- 2                                                  C2         RXD              3
+                                                                                            TXD R232
+                                                                                                      14                       C1                                                                                                               +3V
+                    UD+
+       D+ 3                                                                               4
+                                                                                            RXD RTS#
+                                                                                                      13                       22uF
+        ID 4                                                             UD+              5
+                                                                                            V3  DTR#
+                                                                                                      12
+                                                                                                                                                                                      1                                                                                                    GND
+                                                                                                                                                                                                                                                                                                                                        +3V
+      GND 5                                                   100nF      UD-              6
+                                                                                            UD+ DCD#
+                                                                                                      11
+                                                                                                                                                                                      2
+                                                                                            UD-    RI                                                                                                                                                 R15     R14     +3V H1                            U7    ESP-01S
+                                                                                          7           10                                                                                                                                              1kΩ     1kΩ
+                                                                                            XI  DSR#                     GND                                                                                                                                                                                                     WRXD
+                                                                                          8           9                                                                                                                         RXD1                                                                    1             8
+                                                                                            XO  CTS#                                                                                      2300Hz                                                             Q1          1                                GND     TXD
+                                                                                                                                                        R20 1kΩ                                                                                     Q2             TXD1    1                            2             7
+                                                                                                                                             P17                                          Q3                                                                             2                                IO2   CH_PD            P15
+                                                 C3                                                                                                                                                                                                                 WRXD 3 2                            3
+                                                                                                                                                                                                                                                                                                          IO0     RST
+                                                                                                                                                                                                                                                                                                                      6
+              GND                                                                                                                                                 R19                                                                                                      3                TXD1        4             5
+                                                                                                                                                                                                                                                                         4                                RXD     VCC
+                                                                   X1                                                                                                                                                                               SI2302   SI2302        4
+
+                                 GND
+                                                 22pF              -                                                                                              10kΩ                                                                                              GND
+                                                 C4
+                                                                                                                                                                                                                                                GND
+
+                                                 22pF                                                                                                                           GND
+
+
+
+
+                                                                                                                                                                             U10
+                                                                                                                                                                  P13       4 SDA
+                                                                                                                                                                  P12       3 SCL
+                        U3 AMS1117-3.3                                                                                                                                      2 VCC
+                                                                   +3V                                                                                      +3V             1 GND
+        GND
+                    1
+                      GND
+                    2                  4
+                      VOUT      TAB
++5V
+                    3
+                      VIN                              C5                C6                                                                                               GND
+                                                       22uF              22uF
+
+
+
+                                                 GND
+
