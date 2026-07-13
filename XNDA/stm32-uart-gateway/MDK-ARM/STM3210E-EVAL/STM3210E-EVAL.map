@@ -1,0 +1,1207 @@
+Component: Arm Compiler for Embedded 6.24 Tool: armlink [5f371500]
+
+==============================================================================
+
+Section Cross References
+
+    stm32f10x_it.o(.ARM.exidx.text.NMI_Handler) refers to stm32f10x_it.o(.text.NMI_Handler) for [Anonymous Symbol]
+    stm32f10x_it.o(.ARM.exidx.text.HardFault_Handler) refers to stm32f10x_it.o(.text.HardFault_Handler) for [Anonymous Symbol]
+    stm32f10x_it.o(.ARM.exidx.text.MemManage_Handler) refers to stm32f10x_it.o(.text.MemManage_Handler) for [Anonymous Symbol]
+    stm32f10x_it.o(.ARM.exidx.text.BusFault_Handler) refers to stm32f10x_it.o(.text.BusFault_Handler) for [Anonymous Symbol]
+    stm32f10x_it.o(.ARM.exidx.text.UsageFault_Handler) refers to stm32f10x_it.o(.text.UsageFault_Handler) for [Anonymous Symbol]
+    stm32f10x_it.o(.ARM.exidx.text.SVC_Handler) refers to stm32f10x_it.o(.text.SVC_Handler) for [Anonymous Symbol]
+    stm32f10x_it.o(.ARM.exidx.text.DebugMon_Handler) refers to stm32f10x_it.o(.text.DebugMon_Handler) for [Anonymous Symbol]
+    stm32f10x_it.o(.ARM.exidx.text.PendSV_Handler) refers to stm32f10x_it.o(.text.PendSV_Handler) for [Anonymous Symbol]
+    stm32f10x_it.o(.ARM.exidx.text.SysTick_Handler) refers to stm32f10x_it.o(.text.SysTick_Handler) for [Anonymous Symbol]
+    stm32f10x_it.o(.text.UART4_IRQHandler) refers to bsp_usart.o(.text.Gateway_UART4_IRQHandler) for Gateway_UART4_IRQHandler
+    stm32f10x_it.o(.ARM.exidx.text.UART4_IRQHandler) refers to stm32f10x_it.o(.text.UART4_IRQHandler) for [Anonymous Symbol]
+    stm32f10x_it.o(.text.USART2_IRQHandler) refers to esp8266.o(.text.ESP8266_IRQHandler) for ESP8266_IRQHandler
+    stm32f10x_it.o(.ARM.exidx.text.USART2_IRQHandler) refers to stm32f10x_it.o(.text.USART2_IRQHandler) for [Anonymous Symbol]
+    main.o(.text.main) refers to misc.o(.text.NVIC_PriorityGroupConfig) for NVIC_PriorityGroupConfig
+    main.o(.text.main) refers to bsp_usart.o(.text.Gateway_USART_Init) for Gateway_USART_Init
+    main.o(.text.main) refers to main.o(.rodata.str1.1) for .L.str
+    main.o(.text.main) refers to bsp_usart.o(.text.USART_SendString) for USART_SendString
+    main.o(.text.main) refers to dht11.o(.text.DHT11_DelayMs) for DHT11_DelayMs
+    main.o(.text.main) refers to onenet_mqtt.o(.text.OneNET_ConnectWifi) for OneNET_ConnectWifi
+    main.o(.text.main) refers to onenet_mqtt.o(.text.OneNET_ConnectMqtt) for OneNET_ConnectMqtt
+    main.o(.text.main) refers to onenet_mqtt.o(.text.OneNET_Subscribe) for OneNET_Subscribe
+    main.o(.text.main) refers to main.o(.data..L_MergedGlobals) for .L_MergedGlobals
+    main.o(.text.main) refers to bsp_usart.o(.text.Gateway_SendNodeAlarmEnable) for Gateway_SendNodeAlarmEnable
+    main.o(.text.main) refers to main.o(.text.SyncAlarmToZigbee) for SyncAlarmToZigbee
+    main.o(.text.main) refers to main.o(.text.ReportAlarmEnables) for ReportAlarmEnables
+    main.o(.text.main) refers to bsp_usart.o(.text.Gateway_FetchLine) for Gateway_FetchLine
+    main.o(.text.main) refers to bsp_usart.o(.text.Gateway_PrintLine) for Gateway_PrintLine
+    main.o(.text.main) refers to onenet_mqtt.o(.text.OneNET_PostProperties) for OneNET_PostProperties
+    main.o(.text.main) refers to esp8266.o(.text.ESP8266_ReadMqttMessage) for ESP8266_ReadMqttMessage
+    main.o(.text.main) refers to onenet_mqtt.o(.text.OneNET_ProcessSetMessage) for OneNET_ProcessSetMessage
+    main.o(.text.main) refers to bsp_usart.o(.text.Gateway_SendAlarmMode) for Gateway_SendAlarmMode
+    main.o(.text.main) refers to bsp_usart.o(.text.Gateway_SendNodeAlarmState) for Gateway_SendNodeAlarmState
+    main.o(.text.main) refers to onenet_mqtt.o(.text.OneNET_PostAlarmEnables) for OneNET_PostAlarmEnables
+    main.o(.text.main) refers to bsp_usart.o(.text.USART_SendByte) for USART_SendByte
+    main.o(.text.main) refers to onenet_mqtt.o(.text.OneNET_ReplySetSuccess) for OneNET_ReplySetSuccess
+    main.o(.ARM.exidx.text.main) refers to main.o(.text.main) for [Anonymous Symbol]
+    main.o(.text.SyncAlarmToZigbee) refers to main.o(.data..L_MergedGlobals) for .L_MergedGlobals
+    main.o(.text.SyncAlarmToZigbee) refers to bsp_usart.o(.text.Gateway_SendAlarmMode) for Gateway_SendAlarmMode
+    main.o(.text.SyncAlarmToZigbee) refers to main.o(.rodata.str1.1) for .L.str.12
+    main.o(.text.SyncAlarmToZigbee) refers to bsp_usart.o(.text.USART_SendString) for USART_SendString
+    main.o(.text.SyncAlarmToZigbee) refers to bsp_usart.o(.text.Gateway_SendNodeAlarmState) for Gateway_SendNodeAlarmState
+    main.o(.ARM.exidx.text.SyncAlarmToZigbee) refers to main.o(.text.SyncAlarmToZigbee) for [Anonymous Symbol]
+    main.o(.text.ReportAlarmEnables) refers to main.o(.data..L_MergedGlobals) for .L_MergedGlobals
+    main.o(.text.ReportAlarmEnables) refers to onenet_mqtt.o(.text.OneNET_PostAlarmEnables) for OneNET_PostAlarmEnables
+    main.o(.text.ReportAlarmEnables) refers to main.o(.rodata.str1.1) for .L.str.25
+    main.o(.text.ReportAlarmEnables) refers to bsp_usart.o(.text.USART_SendString) for USART_SendString
+    main.o(.ARM.exidx.text.ReportAlarmEnables) refers to main.o(.text.ReportAlarmEnables) for [Anonymous Symbol]
+    bsp_usart.o(.text.Gateway_USART_Init) refers to stm32f10x_rcc.o(.text.RCC_APB2PeriphClockCmd) for RCC_APB2PeriphClockCmd
+    bsp_usart.o(.text.Gateway_USART_Init) refers to stm32f10x_gpio.o(.text.GPIO_Init) for GPIO_Init
+    bsp_usart.o(.text.Gateway_USART_Init) refers to stm32f10x_rcc.o(.text.RCC_APB1PeriphClockCmd) for RCC_APB1PeriphClockCmd
+    bsp_usart.o(.text.Gateway_USART_Init) refers to stm32f10x_usart.o(.text.USART_Init) for USART_Init
+    bsp_usart.o(.text.Gateway_USART_Init) refers to stm32f10x_usart.o(.text.USART_ITConfig) for USART_ITConfig
+    bsp_usart.o(.text.Gateway_USART_Init) refers to misc.o(.text.NVIC_Init) for NVIC_Init
+    bsp_usart.o(.text.Gateway_USART_Init) refers to stm32f10x_usart.o(.text.USART_Cmd) for USART_Cmd
+    bsp_usart.o(.ARM.exidx.text.Gateway_USART_Init) refers to bsp_usart.o(.text.Gateway_USART_Init) for [Anonymous Symbol]
+    bsp_usart.o(.text.USART_SendByte) refers to stm32f10x_usart.o(.text.USART_SendData) for USART_SendData
+    bsp_usart.o(.text.USART_SendByte) refers to stm32f10x_usart.o(.text.USART_GetFlagStatus) for USART_GetFlagStatus
+    bsp_usart.o(.ARM.exidx.text.USART_SendByte) refers to bsp_usart.o(.text.USART_SendByte) for [Anonymous Symbol]
+    bsp_usart.o(.text.USART_SendString) refers to stm32f10x_usart.o(.text.USART_SendData) for USART_SendData
+    bsp_usart.o(.text.USART_SendString) refers to stm32f10x_usart.o(.text.USART_GetFlagStatus) for USART_GetFlagStatus
+    bsp_usart.o(.ARM.exidx.text.USART_SendString) refers to bsp_usart.o(.text.USART_SendString) for [Anonymous Symbol]
+    bsp_usart.o(.text.Gateway_SendAlarmMode) refers to stm32f10x_usart.o(.text.USART_SendData) for USART_SendData
+    bsp_usart.o(.text.Gateway_SendAlarmMode) refers to stm32f10x_usart.o(.text.USART_GetFlagStatus) for USART_GetFlagStatus
+    bsp_usart.o(.ARM.exidx.text.Gateway_SendAlarmMode) refers to bsp_usart.o(.text.Gateway_SendAlarmMode) for [Anonymous Symbol]
+    bsp_usart.o(.text.Gateway_SendNodeAlarmState) refers to stm32f10x_usart.o(.text.USART_SendData) for USART_SendData
+    bsp_usart.o(.text.Gateway_SendNodeAlarmState) refers to stm32f10x_usart.o(.text.USART_GetFlagStatus) for USART_GetFlagStatus
+    bsp_usart.o(.ARM.exidx.text.Gateway_SendNodeAlarmState) refers to bsp_usart.o(.text.Gateway_SendNodeAlarmState) for [Anonymous Symbol]
+    bsp_usart.o(.text.Gateway_SendNodeAlarmEnable) refers to stm32f10x_usart.o(.text.USART_SendData) for USART_SendData
+    bsp_usart.o(.text.Gateway_SendNodeAlarmEnable) refers to stm32f10x_usart.o(.text.USART_GetFlagStatus) for USART_GetFlagStatus
+    bsp_usart.o(.ARM.exidx.text.Gateway_SendNodeAlarmEnable) refers to bsp_usart.o(.text.Gateway_SendNodeAlarmEnable) for [Anonymous Symbol]
+    bsp_usart.o(.text.Gateway_FetchLine) refers to bsp_usart.o(.bss..L_MergedGlobals) for .L_MergedGlobals
+    bsp_usart.o(.ARM.exidx.text.Gateway_FetchLine) refers to bsp_usart.o(.text.Gateway_FetchLine) for [Anonymous Symbol]
+    bsp_usart.o(.text.Gateway_PrintLine) refers to stm32f10x_usart.o(.text.USART_SendData) for USART_SendData
+    bsp_usart.o(.text.Gateway_PrintLine) refers to stm32f10x_usart.o(.text.USART_GetFlagStatus) for USART_GetFlagStatus
+    bsp_usart.o(.ARM.exidx.text.Gateway_PrintLine) refers to bsp_usart.o(.text.Gateway_PrintLine) for [Anonymous Symbol]
+    bsp_usart.o(.text.Gateway_UART4_IRQHandler) refers to stm32f10x_usart.o(.text.USART_GetITStatus) for USART_GetITStatus
+    bsp_usart.o(.text.Gateway_UART4_IRQHandler) refers to stm32f10x_usart.o(.text.USART_ReceiveData) for USART_ReceiveData
+    bsp_usart.o(.text.Gateway_UART4_IRQHandler) refers to bsp_usart.o(.bss..L_MergedGlobals) for .L_MergedGlobals
+    bsp_usart.o(.ARM.exidx.text.Gateway_UART4_IRQHandler) refers to bsp_usart.o(.text.Gateway_UART4_IRQHandler) for [Anonymous Symbol]
+    dht11.o(.text.DHT11_DelayUs) refers to system_stm32f10x.o(.data.SystemCoreClock) for SystemCoreClock
+    dht11.o(.ARM.exidx.text.DHT11_DelayUs) refers to dht11.o(.text.DHT11_DelayUs) for [Anonymous Symbol]
+    dht11.o(.text.DHT11_DelayMs) refers to system_stm32f10x.o(.data.SystemCoreClock) for SystemCoreClock
+    dht11.o(.ARM.exidx.text.DHT11_DelayMs) refers to dht11.o(.text.DHT11_DelayMs) for [Anonymous Symbol]
+    dht11.o(.text.DHT11_Init) refers to stm32f10x_rcc.o(.text.RCC_APB2PeriphClockCmd) for RCC_APB2PeriphClockCmd
+    dht11.o(.text.DHT11_Init) refers to stm32f10x_gpio.o(.text.GPIO_Init) for GPIO_Init
+    dht11.o(.text.DHT11_Init) refers to stm32f10x_gpio.o(.text.GPIO_SetBits) for GPIO_SetBits
+    dht11.o(.ARM.exidx.text.DHT11_Init) refers to dht11.o(.text.DHT11_Init) for [Anonymous Symbol]
+    dht11.o(.text.DHT11_ReadData) refers to stm32f10x_gpio.o(.text.GPIO_Init) for GPIO_Init
+    dht11.o(.text.DHT11_ReadData) refers to stm32f10x_gpio.o(.text.GPIO_ResetBits) for GPIO_ResetBits
+    dht11.o(.text.DHT11_ReadData) refers to system_stm32f10x.o(.data.SystemCoreClock) for SystemCoreClock
+    dht11.o(.text.DHT11_ReadData) refers to stm32f10x_gpio.o(.text.GPIO_SetBits) for GPIO_SetBits
+    dht11.o(.text.DHT11_ReadData) refers to stm32f10x_gpio.o(.text.GPIO_ReadInputDataBit) for GPIO_ReadInputDataBit
+    dht11.o(.ARM.exidx.text.DHT11_ReadData) refers to dht11.o(.text.DHT11_ReadData) for [Anonymous Symbol]
+    esp8266.o(.text.ESP8266_Init) refers to stm32f10x_rcc.o(.text.RCC_APB2PeriphClockCmd) for RCC_APB2PeriphClockCmd
+    esp8266.o(.text.ESP8266_Init) refers to stm32f10x_gpio.o(.text.GPIO_Init) for GPIO_Init
+    esp8266.o(.text.ESP8266_Init) refers to stm32f10x_rcc.o(.text.RCC_APB1PeriphClockCmd) for RCC_APB1PeriphClockCmd
+    esp8266.o(.text.ESP8266_Init) refers to stm32f10x_usart.o(.text.USART_Init) for USART_Init
+    esp8266.o(.text.ESP8266_Init) refers to stm32f10x_usart.o(.text.USART_ITConfig) for USART_ITConfig
+    esp8266.o(.text.ESP8266_Init) refers to misc.o(.text.NVIC_Init) for NVIC_Init
+    esp8266.o(.text.ESP8266_Init) refers to stm32f10x_usart.o(.text.USART_Cmd) for USART_Cmd
+    esp8266.o(.ARM.exidx.text.ESP8266_Init) refers to esp8266.o(.text.ESP8266_Init) for [Anonymous Symbol]
+    esp8266.o(.text.ESP8266_IRQHandler) refers to stm32f10x_usart.o(.text.USART_GetITStatus) for USART_GetITStatus
+    esp8266.o(.text.ESP8266_IRQHandler) refers to stm32f10x_usart.o(.text.USART_ReceiveData) for USART_ReceiveData
+    esp8266.o(.text.ESP8266_IRQHandler) refers to esp8266.o(.bss.espRxLen) for espRxLen
+    esp8266.o(.text.ESP8266_IRQHandler) refers to esp8266.o(.bss.espRxBuffer) for espRxBuffer
+    esp8266.o(.ARM.exidx.text.ESP8266_IRQHandler) refers to esp8266.o(.text.ESP8266_IRQHandler) for [Anonymous Symbol]
+    esp8266.o(.text.ESP8266_ClearBuffer) refers to esp8266.o(.bss.espRxLen) for espRxLen
+    esp8266.o(.text.ESP8266_ClearBuffer) refers to esp8266.o(.bss.espRxBuffer) for espRxBuffer
+    esp8266.o(.ARM.exidx.text.ESP8266_ClearBuffer) refers to esp8266.o(.text.ESP8266_ClearBuffer) for [Anonymous Symbol]
+    esp8266.o(.text.ESP8266_SendString) refers to bsp_usart.o(.text.USART_SendByte) for USART_SendByte
+    esp8266.o(.ARM.exidx.text.ESP8266_SendString) refers to esp8266.o(.text.ESP8266_SendString) for [Anonymous Symbol]
+    esp8266.o(.text.ESP8266_SendBytes) refers to bsp_usart.o(.text.USART_SendByte) for USART_SendByte
+    esp8266.o(.ARM.exidx.text.ESP8266_SendBytes) refers to esp8266.o(.text.ESP8266_SendBytes) for [Anonymous Symbol]
+    esp8266.o(.text.ESP8266_BufferContains) refers to esp8266.o(.bss.espRxBuffer) for espRxBuffer
+    esp8266.o(.ARM.exidx.text.ESP8266_BufferContains) refers to esp8266.o(.text.ESP8266_BufferContains) for [Anonymous Symbol]
+    esp8266.o(.text.ESP8266_PrintBuffer) refers to bsp_usart.o(.text.USART_SendString) for USART_SendString
+    esp8266.o(.text.ESP8266_PrintBuffer) refers to esp8266.o(.bss.espRxBuffer) for espRxBuffer
+    esp8266.o(.ARM.exidx.text.ESP8266_PrintBuffer) refers to esp8266.o(.text.ESP8266_PrintBuffer) for [Anonymous Symbol]
+    esp8266.o(.text.ESP8266_WaitInputIdle) refers to esp8266.o(.bss.espRxLen) for espRxLen
+    esp8266.o(.text.ESP8266_WaitInputIdle) refers to dht11.o(.text.DHT11_DelayMs) for DHT11_DelayMs
+    esp8266.o(.ARM.exidx.text.ESP8266_WaitInputIdle) refers to esp8266.o(.text.ESP8266_WaitInputIdle) for [Anonymous Symbol]
+    esp8266.o(.text.ESP8266_WaitFor) refers to esp8266.o(.bss.espRxBuffer) for espRxBuffer
+    esp8266.o(.text.ESP8266_WaitFor) refers to dht11.o(.text.DHT11_DelayMs) for DHT11_DelayMs
+    esp8266.o(.ARM.exidx.text.ESP8266_WaitFor) refers to esp8266.o(.text.ESP8266_WaitFor) for [Anonymous Symbol]
+    esp8266.o(.text.ESP8266_SendCommandWait) refers to esp8266.o(.bss.espRxLen) for espRxLen
+    esp8266.o(.text.ESP8266_SendCommandWait) refers to dht11.o(.text.DHT11_DelayMs) for DHT11_DelayMs
+    esp8266.o(.text.ESP8266_SendCommandWait) refers to esp8266.o(.bss.espRxBuffer) for espRxBuffer
+    esp8266.o(.text.ESP8266_SendCommandWait) refers to bsp_usart.o(.text.USART_SendByte) for USART_SendByte
+    esp8266.o(.ARM.exidx.text.ESP8266_SendCommandWait) refers to esp8266.o(.text.ESP8266_SendCommandWait) for [Anonymous Symbol]
+    esp8266.o(.text.ESP8266_ReadMqttMessage) refers to esp8266.o(.bss.espRxLen) for espRxLen
+    esp8266.o(.text.ESP8266_ReadMqttMessage) refers to esp8266.o(.bss.espRxBuffer) for espRxBuffer
+    esp8266.o(.ARM.exidx.text.ESP8266_ReadMqttMessage) refers to esp8266.o(.text.ESP8266_ReadMqttMessage) for [Anonymous Symbol]
+    onenet_mqtt.o(.text.OneNET_ReplySetSuccess) refers to onenet_mqtt.o(.bss.onenetJson) for onenetJson
+    onenet_mqtt.o(.text.OneNET_ReplySetSuccess) refers to onenet_mqtt.o(.rodata.str1.1) for .L.str
+    onenet_mqtt.o(.text.OneNET_ReplySetSuccess) refers to onenet_mqtt.o(.text.OneNET_Copy) for OneNET_Copy
+    onenet_mqtt.o(.text.OneNET_ReplySetSuccess) refers to onenet_mqtt.o(.text.OneNET_Append) for OneNET_Append
+    onenet_mqtt.o(.text.OneNET_ReplySetSuccess) refers to onenet_mqtt.o(.text.OneNET_MqttRawPublish) for OneNET_MqttRawPublish
+    onenet_mqtt.o(.ARM.exidx.text.OneNET_ReplySetSuccess) refers to onenet_mqtt.o(.text.OneNET_ReplySetSuccess) for [Anonymous Symbol]
+    onenet_mqtt.o(.ARM.exidx.text.OneNET_Copy) refers to onenet_mqtt.o(.text.OneNET_Copy) for [Anonymous Symbol]
+    onenet_mqtt.o(.ARM.exidx.text.OneNET_Append) refers to onenet_mqtt.o(.text.OneNET_Append) for [Anonymous Symbol]
+    onenet_mqtt.o(.text.OneNET_MqttRawPublish) refers to onenet_mqtt.o(.bss.onenetPacket) for onenetPacket
+    onenet_mqtt.o(.text.OneNET_MqttRawPublish) refers to onenet_mqtt.o(.bss.onenetJson) for onenetJson
+    onenet_mqtt.o(.text.OneNET_MqttRawPublish) refers to memcpya.o(.text) for __aeabi_memcpy
+    onenet_mqtt.o(.text.OneNET_MqttRawPublish) refers to onenet_mqtt.o(.text.OneNET_SocketSendPacket) for OneNET_SocketSendPacket
+    onenet_mqtt.o(.ARM.exidx.text.OneNET_MqttRawPublish) refers to onenet_mqtt.o(.text.OneNET_MqttRawPublish) for [Anonymous Symbol]
+    onenet_mqtt.o(.text.OneNET_ConnectWifi) refers to esp8266.o(.text.ESP8266_Init) for ESP8266_Init
+    onenet_mqtt.o(.text.OneNET_ConnectWifi) refers to dht11.o(.text.DHT11_DelayMs) for DHT11_DelayMs
+    onenet_mqtt.o(.text.OneNET_ConnectWifi) refers to onenet_mqtt.o(.rodata.str1.1) for .L.str.49
+    onenet_mqtt.o(.text.OneNET_ConnectWifi) refers to esp8266.o(.text.ESP8266_SendString) for ESP8266_SendString
+    onenet_mqtt.o(.text.OneNET_ConnectWifi) refers to esp8266.o(.text.ESP8266_WaitInputIdle) for ESP8266_WaitInputIdle
+    onenet_mqtt.o(.text.OneNET_ConnectWifi) refers to esp8266.o(.text.ESP8266_ClearBuffer) for ESP8266_ClearBuffer
+    onenet_mqtt.o(.text.OneNET_ConnectWifi) refers to bsp_usart.o(.text.USART_SendString) for USART_SendString
+    onenet_mqtt.o(.text.OneNET_ConnectWifi) refers to esp8266.o(.text.ESP8266_SendCommandWait) for ESP8266_SendCommandWait
+    onenet_mqtt.o(.text.OneNET_ConnectWifi) refers to esp8266.o(.text.ESP8266_PrintBuffer) for ESP8266_PrintBuffer
+    onenet_mqtt.o(.text.OneNET_ConnectWifi) refers to onenet_mqtt.o(.bss.onenetCmd) for onenetCmd
+    onenet_mqtt.o(.text.OneNET_ConnectWifi) refers to onenet_mqtt.o(.text.OneNET_Copy) for OneNET_Copy
+    onenet_mqtt.o(.text.OneNET_ConnectWifi) refers to onenet_mqtt.o(.text.OneNET_Append) for OneNET_Append
+    onenet_mqtt.o(.text.OneNET_ConnectWifi) refers to esp8266.o(.text.ESP8266_BufferContains) for ESP8266_BufferContains
+    onenet_mqtt.o(.text.OneNET_ConnectWifi) refers to esp8266.o(.text.ESP8266_WaitFor) for ESP8266_WaitFor
+    onenet_mqtt.o(.ARM.exidx.text.OneNET_ConnectWifi) refers to onenet_mqtt.o(.text.OneNET_ConnectWifi) for [Anonymous Symbol]
+    onenet_mqtt.o(.text.OneNET_ConnectMqtt) refers to bsp_usart.o(.text.USART_SendString) for USART_SendString
+    onenet_mqtt.o(.text.OneNET_ConnectMqtt) refers to onenet_mqtt.o(.rodata.str1.1) for .L.str.4
+    onenet_mqtt.o(.text.OneNET_ConnectMqtt) refers to esp8266.o(.text.ESP8266_SendCommandWait) for ESP8266_SendCommandWait
+    onenet_mqtt.o(.text.OneNET_ConnectMqtt) refers to onenet_mqtt.o(.bss.onenetCmd) for onenetCmd
+    onenet_mqtt.o(.text.OneNET_ConnectMqtt) refers to onenet_mqtt.o(.text.OneNET_Copy) for OneNET_Copy
+    onenet_mqtt.o(.text.OneNET_ConnectMqtt) refers to onenet_mqtt.o(.text.OneNET_Append) for OneNET_Append
+    onenet_mqtt.o(.text.OneNET_ConnectMqtt) refers to onenet_mqtt.o(.text.OneNET_AppendInt) for OneNET_AppendInt
+    onenet_mqtt.o(.text.OneNET_ConnectMqtt) refers to onenet_mqtt.o(.bss.onenetPacket) for onenetPacket
+    onenet_mqtt.o(.text.OneNET_ConnectMqtt) refers to memcpya.o(.text) for __aeabi_memcpy
+    onenet_mqtt.o(.text.OneNET_ConnectMqtt) refers to onenet_mqtt.o(.text.OneNET_SocketSendPacket) for OneNET_SocketSendPacket
+    onenet_mqtt.o(.text.OneNET_ConnectMqtt) refers to esp8266.o(.text.ESP8266_WaitFor) for ESP8266_WaitFor
+    onenet_mqtt.o(.text.OneNET_ConnectMqtt) refers to esp8266.o(.text.ESP8266_ClearBuffer) for ESP8266_ClearBuffer
+    onenet_mqtt.o(.text.OneNET_ConnectMqtt) refers to esp8266.o(.text.ESP8266_PrintBuffer) for ESP8266_PrintBuffer
+    onenet_mqtt.o(.text.OneNET_ConnectMqtt) refers to esp8266.o(.text.ESP8266_SendString) for ESP8266_SendString
+    onenet_mqtt.o(.text.OneNET_ConnectMqtt) refers to dht11.o(.text.DHT11_DelayMs) for DHT11_DelayMs
+    onenet_mqtt.o(.ARM.exidx.text.OneNET_ConnectMqtt) refers to onenet_mqtt.o(.text.OneNET_ConnectMqtt) for [Anonymous Symbol]
+    onenet_mqtt.o(.text.OneNET_AppendInt) refers to onenet_mqtt.o(.text.OneNET_Append) for OneNET_Append
+    onenet_mqtt.o(.ARM.exidx.text.OneNET_AppendInt) refers to onenet_mqtt.o(.text.OneNET_AppendInt) for [Anonymous Symbol]
+    onenet_mqtt.o(.text.OneNET_SocketSendPacket) refers to esp8266.o(.text.ESP8266_WaitInputIdle) for ESP8266_WaitInputIdle
+    onenet_mqtt.o(.text.OneNET_SocketSendPacket) refers to onenet_mqtt.o(.bss.onenetCmd) for onenetCmd
+    onenet_mqtt.o(.text.OneNET_SocketSendPacket) refers to onenet_mqtt.o(.text.OneNET_Copy) for OneNET_Copy
+    onenet_mqtt.o(.text.OneNET_SocketSendPacket) refers to onenet_mqtt.o(.text.OneNET_AppendInt) for OneNET_AppendInt
+    onenet_mqtt.o(.text.OneNET_SocketSendPacket) refers to onenet_mqtt.o(.rodata.str1.1) for .L.str.16
+    onenet_mqtt.o(.text.OneNET_SocketSendPacket) refers to onenet_mqtt.o(.text.OneNET_Append) for OneNET_Append
+    onenet_mqtt.o(.text.OneNET_SocketSendPacket) refers to esp8266.o(.text.ESP8266_SendCommandWait) for ESP8266_SendCommandWait
+    onenet_mqtt.o(.text.OneNET_SocketSendPacket) refers to esp8266.o(.text.ESP8266_ClearBuffer) for ESP8266_ClearBuffer
+    onenet_mqtt.o(.text.OneNET_SocketSendPacket) refers to onenet_mqtt.o(.bss.onenetPacket) for onenetPacket
+    onenet_mqtt.o(.text.OneNET_SocketSendPacket) refers to esp8266.o(.text.ESP8266_SendBytes) for ESP8266_SendBytes
+    onenet_mqtt.o(.text.OneNET_SocketSendPacket) refers to esp8266.o(.text.ESP8266_WaitFor) for ESP8266_WaitFor
+    onenet_mqtt.o(.text.OneNET_SocketSendPacket) refers to bsp_usart.o(.text.USART_SendString) for USART_SendString
+    onenet_mqtt.o(.text.OneNET_SocketSendPacket) refers to esp8266.o(.text.ESP8266_PrintBuffer) for ESP8266_PrintBuffer
+    onenet_mqtt.o(.text.OneNET_SocketSendPacket) refers to esp8266.o(.text.ESP8266_SendString) for ESP8266_SendString
+    onenet_mqtt.o(.text.OneNET_SocketSendPacket) refers to dht11.o(.text.DHT11_DelayMs) for DHT11_DelayMs
+    onenet_mqtt.o(.ARM.exidx.text.OneNET_SocketSendPacket) refers to onenet_mqtt.o(.text.OneNET_SocketSendPacket) for [Anonymous Symbol]
+    onenet_mqtt.o(.text.OneNET_Subscribe) refers to onenet_mqtt.o(.data.onenetPacketId) for onenetPacketId
+    onenet_mqtt.o(.text.OneNET_Subscribe) refers to onenet_mqtt.o(.bss.onenetPacket) for onenetPacket
+    onenet_mqtt.o(.text.OneNET_Subscribe) refers to memcpya.o(.text) for __aeabi_memcpy
+    onenet_mqtt.o(.text.OneNET_Subscribe) refers to onenet_mqtt.o(.text.OneNET_SocketSendPacket) for OneNET_SocketSendPacket
+    onenet_mqtt.o(.text.OneNET_Subscribe) refers to onenet_mqtt.o(.rodata.str1.1) for .L.str.37
+    onenet_mqtt.o(.text.OneNET_Subscribe) refers to esp8266.o(.text.ESP8266_WaitFor) for ESP8266_WaitFor
+    onenet_mqtt.o(.text.OneNET_Subscribe) refers to esp8266.o(.text.ESP8266_ClearBuffer) for ESP8266_ClearBuffer
+    onenet_mqtt.o(.text.OneNET_Subscribe) refers to bsp_usart.o(.text.USART_SendString) for USART_SendString
+    onenet_mqtt.o(.ARM.exidx.text.OneNET_Subscribe) refers to onenet_mqtt.o(.text.OneNET_Subscribe) for [Anonymous Symbol]
+    onenet_mqtt.o(.text.OneNET_PostAlarmEnables) refers to onenet_mqtt.o(.bss.onenetJson) for onenetJson
+    onenet_mqtt.o(.text.OneNET_PostAlarmEnables) refers to onenet_mqtt.o(.rodata.str1.1) for .L.str
+    onenet_mqtt.o(.text.OneNET_PostAlarmEnables) refers to onenet_mqtt.o(.text.OneNET_Copy) for OneNET_Copy
+    onenet_mqtt.o(.text.OneNET_PostAlarmEnables) refers to onenet_mqtt.o(.data.onenetPostId) for onenetPostId
+    onenet_mqtt.o(.text.OneNET_PostAlarmEnables) refers to onenet_mqtt.o(.text.OneNET_AppendInt) for OneNET_AppendInt
+    onenet_mqtt.o(.text.OneNET_PostAlarmEnables) refers to onenet_mqtt.o(.text.OneNET_Append) for OneNET_Append
+    onenet_mqtt.o(.text.OneNET_PostAlarmEnables) refers to onenet_mqtt.o(.text.OneNET_MqttRawPublish) for OneNET_MqttRawPublish
+    onenet_mqtt.o(.ARM.exidx.text.OneNET_PostAlarmEnables) refers to onenet_mqtt.o(.text.OneNET_PostAlarmEnables) for [Anonymous Symbol]
+    onenet_mqtt.o(.text.OneNET_PostProperties) refers to onenet_mqtt.o(.bss.onenetJson) for onenetJson
+    onenet_mqtt.o(.text.OneNET_PostProperties) refers to onenet_mqtt.o(.rodata.str1.1) for .L.str
+    onenet_mqtt.o(.text.OneNET_PostProperties) refers to onenet_mqtt.o(.text.OneNET_Copy) for OneNET_Copy
+    onenet_mqtt.o(.text.OneNET_PostProperties) refers to onenet_mqtt.o(.data.onenetPostId) for onenetPostId
+    onenet_mqtt.o(.text.OneNET_PostProperties) refers to onenet_mqtt.o(.text.OneNET_AppendInt) for OneNET_AppendInt
+    onenet_mqtt.o(.text.OneNET_PostProperties) refers to onenet_mqtt.o(.text.OneNET_Append) for OneNET_Append
+    onenet_mqtt.o(.text.OneNET_PostProperties) refers to onenet_mqtt.o(.text.OneNET_MqttRawPublish) for OneNET_MqttRawPublish
+    onenet_mqtt.o(.ARM.exidx.text.OneNET_PostProperties) refers to onenet_mqtt.o(.text.OneNET_PostProperties) for [Anonymous Symbol]
+    onenet_mqtt.o(.text.OneNET_ProcessSetMessage) refers to onenet_mqtt.o(.rodata.str1.1) for .L.str.48
+    onenet_mqtt.o(.text.OneNET_ProcessSetMessage) refers to onenet_mqtt.o(.text.OneNET_StrContains) for OneNET_StrContains
+    onenet_mqtt.o(.text.OneNET_ProcessSetMessage) refers to main.o(.data..L_MergedGlobals) for g_temp_limit
+    onenet_mqtt.o(.text.OneNET_ProcessSetMessage) refers to onenet_mqtt.o(.text.OneNET_ReadJsonBool) for OneNET_ReadJsonBool
+    onenet_mqtt.o(.text.OneNET_ProcessSetMessage) refers to bsp_usart.o(.text.USART_SendString) for USART_SendString
+    onenet_mqtt.o(.text.OneNET_ProcessSetMessage) refers to onenet_mqtt.o(.text.OneNET_Copy) for OneNET_Copy
+    onenet_mqtt.o(.ARM.exidx.text.OneNET_ProcessSetMessage) refers to onenet_mqtt.o(.text.OneNET_ProcessSetMessage) for [Anonymous Symbol]
+    onenet_mqtt.o(.ARM.exidx.text.OneNET_StrContains) refers to onenet_mqtt.o(.text.OneNET_StrContains) for [Anonymous Symbol]
+    onenet_mqtt.o(.ARM.exidx.text.OneNET_ReadJsonBool) refers to onenet_mqtt.o(.text.OneNET_ReadJsonBool) for [Anonymous Symbol]
+    stm32f10x_rcc.o(.ARM.exidx.text.RCC_DeInit) refers to stm32f10x_rcc.o(.text.RCC_DeInit) for [Anonymous Symbol]
+    stm32f10x_rcc.o(.ARM.exidx.text.RCC_HSEConfig) refers to stm32f10x_rcc.o(.text.RCC_HSEConfig) for [Anonymous Symbol]
+    stm32f10x_rcc.o(.ARM.exidx.text.RCC_WaitForHSEStartUp) refers to stm32f10x_rcc.o(.text.RCC_WaitForHSEStartUp) for [Anonymous Symbol]
+    stm32f10x_rcc.o(.ARM.exidx.text.RCC_GetFlagStatus) refers to stm32f10x_rcc.o(.text.RCC_GetFlagStatus) for [Anonymous Symbol]
+    stm32f10x_rcc.o(.ARM.exidx.text.RCC_AdjustHSICalibrationValue) refers to stm32f10x_rcc.o(.text.RCC_AdjustHSICalibrationValue) for [Anonymous Symbol]
+    stm32f10x_rcc.o(.ARM.exidx.text.RCC_HSICmd) refers to stm32f10x_rcc.o(.text.RCC_HSICmd) for [Anonymous Symbol]
+    stm32f10x_rcc.o(.ARM.exidx.text.RCC_PLLConfig) refers to stm32f10x_rcc.o(.text.RCC_PLLConfig) for [Anonymous Symbol]
+    stm32f10x_rcc.o(.ARM.exidx.text.RCC_PLLCmd) refers to stm32f10x_rcc.o(.text.RCC_PLLCmd) for [Anonymous Symbol]
+    stm32f10x_rcc.o(.ARM.exidx.text.RCC_SYSCLKConfig) refers to stm32f10x_rcc.o(.text.RCC_SYSCLKConfig) for [Anonymous Symbol]
+    stm32f10x_rcc.o(.ARM.exidx.text.RCC_GetSYSCLKSource) refers to stm32f10x_rcc.o(.text.RCC_GetSYSCLKSource) for [Anonymous Symbol]
+    stm32f10x_rcc.o(.ARM.exidx.text.RCC_HCLKConfig) refers to stm32f10x_rcc.o(.text.RCC_HCLKConfig) for [Anonymous Symbol]
+    stm32f10x_rcc.o(.ARM.exidx.text.RCC_PCLK1Config) refers to stm32f10x_rcc.o(.text.RCC_PCLK1Config) for [Anonymous Symbol]
+    stm32f10x_rcc.o(.ARM.exidx.text.RCC_PCLK2Config) refers to stm32f10x_rcc.o(.text.RCC_PCLK2Config) for [Anonymous Symbol]
+    stm32f10x_rcc.o(.ARM.exidx.text.RCC_ITConfig) refers to stm32f10x_rcc.o(.text.RCC_ITConfig) for [Anonymous Symbol]
+    stm32f10x_rcc.o(.ARM.exidx.text.RCC_USBCLKConfig) refers to stm32f10x_rcc.o(.text.RCC_USBCLKConfig) for [Anonymous Symbol]
+    stm32f10x_rcc.o(.ARM.exidx.text.RCC_ADCCLKConfig) refers to stm32f10x_rcc.o(.text.RCC_ADCCLKConfig) for [Anonymous Symbol]
+    stm32f10x_rcc.o(.ARM.exidx.text.RCC_LSEConfig) refers to stm32f10x_rcc.o(.text.RCC_LSEConfig) for [Anonymous Symbol]
+    stm32f10x_rcc.o(.ARM.exidx.text.RCC_LSICmd) refers to stm32f10x_rcc.o(.text.RCC_LSICmd) for [Anonymous Symbol]
+    stm32f10x_rcc.o(.ARM.exidx.text.RCC_RTCCLKConfig) refers to stm32f10x_rcc.o(.text.RCC_RTCCLKConfig) for [Anonymous Symbol]
+    stm32f10x_rcc.o(.ARM.exidx.text.RCC_RTCCLKCmd) refers to stm32f10x_rcc.o(.text.RCC_RTCCLKCmd) for [Anonymous Symbol]
+    stm32f10x_rcc.o(.text.RCC_GetClocksFreq) refers to stm32f10x_rcc.o(.rodata.APBAHBPrescTable) for APBAHBPrescTable
+    stm32f10x_rcc.o(.text.RCC_GetClocksFreq) refers to stm32f10x_rcc.o(.rodata.ADCPrescTable) for ADCPrescTable
+    stm32f10x_rcc.o(.ARM.exidx.text.RCC_GetClocksFreq) refers to stm32f10x_rcc.o(.text.RCC_GetClocksFreq) for [Anonymous Symbol]
+    stm32f10x_rcc.o(.ARM.exidx.text.RCC_AHBPeriphClockCmd) refers to stm32f10x_rcc.o(.text.RCC_AHBPeriphClockCmd) for [Anonymous Symbol]
+    stm32f10x_rcc.o(.ARM.exidx.text.RCC_APB2PeriphClockCmd) refers to stm32f10x_rcc.o(.text.RCC_APB2PeriphClockCmd) for [Anonymous Symbol]
+    stm32f10x_rcc.o(.ARM.exidx.text.RCC_APB1PeriphClockCmd) refers to stm32f10x_rcc.o(.text.RCC_APB1PeriphClockCmd) for [Anonymous Symbol]
+    stm32f10x_rcc.o(.ARM.exidx.text.RCC_APB2PeriphResetCmd) refers to stm32f10x_rcc.o(.text.RCC_APB2PeriphResetCmd) for [Anonymous Symbol]
+    stm32f10x_rcc.o(.ARM.exidx.text.RCC_APB1PeriphResetCmd) refers to stm32f10x_rcc.o(.text.RCC_APB1PeriphResetCmd) for [Anonymous Symbol]
+    stm32f10x_rcc.o(.ARM.exidx.text.RCC_BackupResetCmd) refers to stm32f10x_rcc.o(.text.RCC_BackupResetCmd) for [Anonymous Symbol]
+    stm32f10x_rcc.o(.ARM.exidx.text.RCC_ClockSecuritySystemCmd) refers to stm32f10x_rcc.o(.text.RCC_ClockSecuritySystemCmd) for [Anonymous Symbol]
+    stm32f10x_rcc.o(.ARM.exidx.text.RCC_MCOConfig) refers to stm32f10x_rcc.o(.text.RCC_MCOConfig) for [Anonymous Symbol]
+    stm32f10x_rcc.o(.ARM.exidx.text.RCC_ClearFlag) refers to stm32f10x_rcc.o(.text.RCC_ClearFlag) for [Anonymous Symbol]
+    stm32f10x_rcc.o(.ARM.exidx.text.RCC_GetITStatus) refers to stm32f10x_rcc.o(.text.RCC_GetITStatus) for [Anonymous Symbol]
+    stm32f10x_rcc.o(.ARM.exidx.text.RCC_ClearITPendingBit) refers to stm32f10x_rcc.o(.text.RCC_ClearITPendingBit) for [Anonymous Symbol]
+    stm32f10x_gpio.o(.text.GPIO_DeInit) refers to stm32f10x_rcc.o(.text.RCC_APB2PeriphResetCmd) for RCC_APB2PeriphResetCmd
+    stm32f10x_gpio.o(.ARM.exidx.text.GPIO_DeInit) refers to stm32f10x_gpio.o(.text.GPIO_DeInit) for [Anonymous Symbol]
+    stm32f10x_gpio.o(.text.GPIO_AFIODeInit) refers to stm32f10x_rcc.o(.text.RCC_APB2PeriphResetCmd) for RCC_APB2PeriphResetCmd
+    stm32f10x_gpio.o(.ARM.exidx.text.GPIO_AFIODeInit) refers to stm32f10x_gpio.o(.text.GPIO_AFIODeInit) for [Anonymous Symbol]
+    stm32f10x_gpio.o(.ARM.exidx.text.GPIO_Init) refers to stm32f10x_gpio.o(.text.GPIO_Init) for [Anonymous Symbol]
+    stm32f10x_gpio.o(.ARM.exidx.text.GPIO_StructInit) refers to stm32f10x_gpio.o(.text.GPIO_StructInit) for [Anonymous Symbol]
+    stm32f10x_gpio.o(.ARM.exidx.text.GPIO_ReadInputDataBit) refers to stm32f10x_gpio.o(.text.GPIO_ReadInputDataBit) for [Anonymous Symbol]
+    stm32f10x_gpio.o(.ARM.exidx.text.GPIO_ReadInputData) refers to stm32f10x_gpio.o(.text.GPIO_ReadInputData) for [Anonymous Symbol]
+    stm32f10x_gpio.o(.ARM.exidx.text.GPIO_ReadOutputDataBit) refers to stm32f10x_gpio.o(.text.GPIO_ReadOutputDataBit) for [Anonymous Symbol]
+    stm32f10x_gpio.o(.ARM.exidx.text.GPIO_ReadOutputData) refers to stm32f10x_gpio.o(.text.GPIO_ReadOutputData) for [Anonymous Symbol]
+    stm32f10x_gpio.o(.ARM.exidx.text.GPIO_SetBits) refers to stm32f10x_gpio.o(.text.GPIO_SetBits) for [Anonymous Symbol]
+    stm32f10x_gpio.o(.ARM.exidx.text.GPIO_ResetBits) refers to stm32f10x_gpio.o(.text.GPIO_ResetBits) for [Anonymous Symbol]
+    stm32f10x_gpio.o(.ARM.exidx.text.GPIO_WriteBit) refers to stm32f10x_gpio.o(.text.GPIO_WriteBit) for [Anonymous Symbol]
+    stm32f10x_gpio.o(.ARM.exidx.text.GPIO_Write) refers to stm32f10x_gpio.o(.text.GPIO_Write) for [Anonymous Symbol]
+    stm32f10x_gpio.o(.ARM.exidx.text.GPIO_PinLockConfig) refers to stm32f10x_gpio.o(.text.GPIO_PinLockConfig) for [Anonymous Symbol]
+    stm32f10x_gpio.o(.ARM.exidx.text.GPIO_EventOutputConfig) refers to stm32f10x_gpio.o(.text.GPIO_EventOutputConfig) for [Anonymous Symbol]
+    stm32f10x_gpio.o(.ARM.exidx.text.GPIO_EventOutputCmd) refers to stm32f10x_gpio.o(.text.GPIO_EventOutputCmd) for [Anonymous Symbol]
+    stm32f10x_gpio.o(.ARM.exidx.text.GPIO_PinRemapConfig) refers to stm32f10x_gpio.o(.text.GPIO_PinRemapConfig) for [Anonymous Symbol]
+    stm32f10x_gpio.o(.ARM.exidx.text.GPIO_EXTILineConfig) refers to stm32f10x_gpio.o(.text.GPIO_EXTILineConfig) for [Anonymous Symbol]
+    stm32f10x_gpio.o(.ARM.exidx.text.GPIO_ETH_MediaInterfaceConfig) refers to stm32f10x_gpio.o(.text.GPIO_ETH_MediaInterfaceConfig) for [Anonymous Symbol]
+    misc.o(.ARM.exidx.text.NVIC_PriorityGroupConfig) refers to misc.o(.text.NVIC_PriorityGroupConfig) for [Anonymous Symbol]
+    misc.o(.ARM.exidx.text.NVIC_Init) refers to misc.o(.text.NVIC_Init) for [Anonymous Symbol]
+    misc.o(.ARM.exidx.text.NVIC_SetVectorTable) refers to misc.o(.text.NVIC_SetVectorTable) for [Anonymous Symbol]
+    misc.o(.ARM.exidx.text.NVIC_SystemLPConfig) refers to misc.o(.text.NVIC_SystemLPConfig) for [Anonymous Symbol]
+    misc.o(.ARM.exidx.text.SysTick_CLKSourceConfig) refers to misc.o(.text.SysTick_CLKSourceConfig) for [Anonymous Symbol]
+    stm32f10x_usart.o(.text.USART_DeInit) refers to stm32f10x_rcc.o(.text.RCC_APB2PeriphResetCmd) for RCC_APB2PeriphResetCmd
+    stm32f10x_usart.o(.text.USART_DeInit) refers to stm32f10x_rcc.o(.text.RCC_APB1PeriphResetCmd) for RCC_APB1PeriphResetCmd
+    stm32f10x_usart.o(.ARM.exidx.text.USART_DeInit) refers to stm32f10x_usart.o(.text.USART_DeInit) for [Anonymous Symbol]
+    stm32f10x_usart.o(.text.USART_Init) refers to stm32f10x_rcc.o(.text.RCC_GetClocksFreq) for RCC_GetClocksFreq
+    stm32f10x_usart.o(.ARM.exidx.text.USART_Init) refers to stm32f10x_usart.o(.text.USART_Init) for [Anonymous Symbol]
+    stm32f10x_usart.o(.ARM.exidx.text.USART_StructInit) refers to stm32f10x_usart.o(.text.USART_StructInit) for [Anonymous Symbol]
+    stm32f10x_usart.o(.ARM.exidx.text.USART_ClockInit) refers to stm32f10x_usart.o(.text.USART_ClockInit) for [Anonymous Symbol]
+    stm32f10x_usart.o(.ARM.exidx.text.USART_ClockStructInit) refers to stm32f10x_usart.o(.text.USART_ClockStructInit) for [Anonymous Symbol]
+    stm32f10x_usart.o(.ARM.exidx.text.USART_Cmd) refers to stm32f10x_usart.o(.text.USART_Cmd) for [Anonymous Symbol]
+    stm32f10x_usart.o(.ARM.exidx.text.USART_ITConfig) refers to stm32f10x_usart.o(.text.USART_ITConfig) for [Anonymous Symbol]
+    stm32f10x_usart.o(.ARM.exidx.text.USART_DMACmd) refers to stm32f10x_usart.o(.text.USART_DMACmd) for [Anonymous Symbol]
+    stm32f10x_usart.o(.ARM.exidx.text.USART_SetAddress) refers to stm32f10x_usart.o(.text.USART_SetAddress) for [Anonymous Symbol]
+    stm32f10x_usart.o(.ARM.exidx.text.USART_WakeUpConfig) refers to stm32f10x_usart.o(.text.USART_WakeUpConfig) for [Anonymous Symbol]
+    stm32f10x_usart.o(.ARM.exidx.text.USART_ReceiverWakeUpCmd) refers to stm32f10x_usart.o(.text.USART_ReceiverWakeUpCmd) for [Anonymous Symbol]
+    stm32f10x_usart.o(.ARM.exidx.text.USART_LINBreakDetectLengthConfig) refers to stm32f10x_usart.o(.text.USART_LINBreakDetectLengthConfig) for [Anonymous Symbol]
+    stm32f10x_usart.o(.ARM.exidx.text.USART_LINCmd) refers to stm32f10x_usart.o(.text.USART_LINCmd) for [Anonymous Symbol]
+    stm32f10x_usart.o(.ARM.exidx.text.USART_SendData) refers to stm32f10x_usart.o(.text.USART_SendData) for [Anonymous Symbol]
+    stm32f10x_usart.o(.ARM.exidx.text.USART_ReceiveData) refers to stm32f10x_usart.o(.text.USART_ReceiveData) for [Anonymous Symbol]
+    stm32f10x_usart.o(.ARM.exidx.text.USART_SendBreak) refers to stm32f10x_usart.o(.text.USART_SendBreak) for [Anonymous Symbol]
+    stm32f10x_usart.o(.ARM.exidx.text.USART_SetGuardTime) refers to stm32f10x_usart.o(.text.USART_SetGuardTime) for [Anonymous Symbol]
+    stm32f10x_usart.o(.ARM.exidx.text.USART_SetPrescaler) refers to stm32f10x_usart.o(.text.USART_SetPrescaler) for [Anonymous Symbol]
+    stm32f10x_usart.o(.ARM.exidx.text.USART_SmartCardCmd) refers to stm32f10x_usart.o(.text.USART_SmartCardCmd) for [Anonymous Symbol]
+    stm32f10x_usart.o(.ARM.exidx.text.USART_SmartCardNACKCmd) refers to stm32f10x_usart.o(.text.USART_SmartCardNACKCmd) for [Anonymous Symbol]
+    stm32f10x_usart.o(.ARM.exidx.text.USART_HalfDuplexCmd) refers to stm32f10x_usart.o(.text.USART_HalfDuplexCmd) for [Anonymous Symbol]
+    stm32f10x_usart.o(.ARM.exidx.text.USART_OverSampling8Cmd) refers to stm32f10x_usart.o(.text.USART_OverSampling8Cmd) for [Anonymous Symbol]
+    stm32f10x_usart.o(.ARM.exidx.text.USART_OneBitMethodCmd) refers to stm32f10x_usart.o(.text.USART_OneBitMethodCmd) for [Anonymous Symbol]
+    stm32f10x_usart.o(.ARM.exidx.text.USART_IrDAConfig) refers to stm32f10x_usart.o(.text.USART_IrDAConfig) for [Anonymous Symbol]
+    stm32f10x_usart.o(.ARM.exidx.text.USART_IrDACmd) refers to stm32f10x_usart.o(.text.USART_IrDACmd) for [Anonymous Symbol]
+    stm32f10x_usart.o(.ARM.exidx.text.USART_GetFlagStatus) refers to stm32f10x_usart.o(.text.USART_GetFlagStatus) for [Anonymous Symbol]
+    stm32f10x_usart.o(.ARM.exidx.text.USART_ClearFlag) refers to stm32f10x_usart.o(.text.USART_ClearFlag) for [Anonymous Symbol]
+    stm32f10x_usart.o(.ARM.exidx.text.USART_GetITStatus) refers to stm32f10x_usart.o(.text.USART_GetITStatus) for [Anonymous Symbol]
+    stm32f10x_usart.o(.ARM.exidx.text.USART_ClearITPendingBit) refers to stm32f10x_usart.o(.text.USART_ClearITPendingBit) for [Anonymous Symbol]
+    system_stm32f10x.o(.ARM.exidx.text.SystemInit) refers to system_stm32f10x.o(.text.SystemInit) for [Anonymous Symbol]
+    system_stm32f10x.o(.text.SystemCoreClockUpdate) refers to system_stm32f10x.o(.data.SystemCoreClock) for SystemCoreClock
+    system_stm32f10x.o(.text.SystemCoreClockUpdate) refers to system_stm32f10x.o(.rodata.AHBPrescTable) for AHBPrescTable
+    system_stm32f10x.o(.ARM.exidx.text.SystemCoreClockUpdate) refers to system_stm32f10x.o(.text.SystemCoreClockUpdate) for [Anonymous Symbol]
+    startup_stm32f10x_hd.o(RESET) refers to startup_stm32f10x_hd.o(STACK) for __initial_sp
+    startup_stm32f10x_hd.o(RESET) refers to startup_stm32f10x_hd.o(.text) for Reset_Handler
+    startup_stm32f10x_hd.o(RESET) refers to stm32f10x_it.o(.text.NMI_Handler) for NMI_Handler
+    startup_stm32f10x_hd.o(RESET) refers to stm32f10x_it.o(.text.HardFault_Handler) for HardFault_Handler
+    startup_stm32f10x_hd.o(RESET) refers to stm32f10x_it.o(.text.MemManage_Handler) for MemManage_Handler
+    startup_stm32f10x_hd.o(RESET) refers to stm32f10x_it.o(.text.BusFault_Handler) for BusFault_Handler
+    startup_stm32f10x_hd.o(RESET) refers to stm32f10x_it.o(.text.UsageFault_Handler) for UsageFault_Handler
+    startup_stm32f10x_hd.o(RESET) refers to stm32f10x_it.o(.text.SVC_Handler) for SVC_Handler
+    startup_stm32f10x_hd.o(RESET) refers to stm32f10x_it.o(.text.DebugMon_Handler) for DebugMon_Handler
+    startup_stm32f10x_hd.o(RESET) refers to stm32f10x_it.o(.text.PendSV_Handler) for PendSV_Handler
+    startup_stm32f10x_hd.o(RESET) refers to stm32f10x_it.o(.text.SysTick_Handler) for SysTick_Handler
+    startup_stm32f10x_hd.o(RESET) refers to stm32f10x_it.o(.text.USART2_IRQHandler) for USART2_IRQHandler
+    startup_stm32f10x_hd.o(RESET) refers to stm32f10x_it.o(.text.UART4_IRQHandler) for UART4_IRQHandler
+    startup_stm32f10x_hd.o(.text) refers to system_stm32f10x.o(.text.SystemInit) for SystemInit
+    startup_stm32f10x_hd.o(.text) refers to entry.o(.ARM.Collect$$$$00000000) for __main
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry10a.o(.ARM.Collect$$$$0000000D) for __rt_final_cpp
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry11a.o(.ARM.Collect$$$$0000000F) for __rt_final_exit
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry7b.o(.ARM.Collect$$$$00000008) for _main_clock
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry8b.o(.ARM.Collect$$$$0000000A) for _main_cpp_init
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry9a.o(.ARM.Collect$$$$0000000B) for _main_init
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry5.o(.ARM.Collect$$$$00000004) for _main_scatterload
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry2.o(.ARM.Collect$$$$00000001) for _main_stk
+    entry2.o(.ARM.Collect$$$$00000001) refers to entry2.o(.ARM.Collect$$$$00002712) for __lit__00000000
+    entry2.o(.ARM.Collect$$$$00002712) refers to startup_stm32f10x_hd.o(STACK) for __initial_sp
+    entry2.o(__vectab_stack_and_reset_area) refers to startup_stm32f10x_hd.o(STACK) for __initial_sp
+    entry2.o(__vectab_stack_and_reset_area) refers to entry.o(.ARM.Collect$$$$00000000) for __main
+    entry5.o(.ARM.Collect$$$$00000004) refers to init.o(.text) for __scatterload
+    entry9a.o(.ARM.Collect$$$$0000000B) refers to main.o(.text.main) for main
+    entry9b.o(.ARM.Collect$$$$0000000C) refers to main.o(.text.main) for main
+    init.o(.text) refers to entry5.o(.ARM.Collect$$$$00000004) for __main_after_scatterload
+
+
+==============================================================================
+
+Removing Unused input sections from the image.
+
+    Removing stm32f10x_it.o(.text), (0 bytes).
+    Removing stm32f10x_it.o(.ARM.exidx.text.NMI_Handler), (8 bytes).
+    Removing stm32f10x_it.o(.ARM.exidx.text.HardFault_Handler), (8 bytes).
+    Removing stm32f10x_it.o(.ARM.exidx.text.MemManage_Handler), (8 bytes).
+    Removing stm32f10x_it.o(.ARM.exidx.text.BusFault_Handler), (8 bytes).
+    Removing stm32f10x_it.o(.ARM.exidx.text.UsageFault_Handler), (8 bytes).
+    Removing stm32f10x_it.o(.ARM.exidx.text.SVC_Handler), (8 bytes).
+    Removing stm32f10x_it.o(.ARM.exidx.text.DebugMon_Handler), (8 bytes).
+    Removing stm32f10x_it.o(.ARM.exidx.text.PendSV_Handler), (8 bytes).
+    Removing stm32f10x_it.o(.ARM.exidx.text.SysTick_Handler), (8 bytes).
+    Removing stm32f10x_it.o(.ARM.exidx.text.UART4_IRQHandler), (8 bytes).
+    Removing stm32f10x_it.o(.ARM.exidx.text.USART2_IRQHandler), (8 bytes).
+    Removing main.o(.text), (0 bytes).
+    Removing main.o(.ARM.exidx.text.main), (8 bytes).
+    Removing main.o(.ARM.exidx.text.SyncAlarmToZigbee), (8 bytes).
+    Removing main.o(.ARM.exidx.text.ReportAlarmEnables), (8 bytes).
+    Removing main.o(.ARM.use_no_argv), (4 bytes).
+    Removing bsp_usart.o(.text), (0 bytes).
+    Removing bsp_usart.o(.ARM.exidx.text.Gateway_USART_Init), (8 bytes).
+    Removing bsp_usart.o(.ARM.exidx.text.USART_SendByte), (8 bytes).
+    Removing bsp_usart.o(.ARM.exidx.text.USART_SendString), (8 bytes).
+    Removing bsp_usart.o(.ARM.exidx.text.Gateway_SendAlarmMode), (8 bytes).
+    Removing bsp_usart.o(.ARM.exidx.text.Gateway_SendNodeAlarmState), (8 bytes).
+    Removing bsp_usart.o(.ARM.exidx.text.Gateway_SendNodeAlarmEnable), (8 bytes).
+    Removing bsp_usart.o(.ARM.exidx.text.Gateway_FetchLine), (8 bytes).
+    Removing bsp_usart.o(.ARM.exidx.text.Gateway_PrintLine), (8 bytes).
+    Removing bsp_usart.o(.ARM.exidx.text.Gateway_UART4_IRQHandler), (8 bytes).
+    Removing dht11.o(.text), (0 bytes).
+    Removing dht11.o(.text.DHT11_DelayUs), (448 bytes).
+    Removing dht11.o(.ARM.exidx.text.DHT11_DelayUs), (8 bytes).
+    Removing dht11.o(.ARM.exidx.text.DHT11_DelayMs), (8 bytes).
+    Removing dht11.o(.text.DHT11_Init), (52 bytes).
+    Removing dht11.o(.ARM.exidx.text.DHT11_Init), (8 bytes).
+    Removing dht11.o(.text.DHT11_ReadData), (1608 bytes).
+    Removing dht11.o(.ARM.exidx.text.DHT11_ReadData), (8 bytes).
+    Removing esp8266.o(.text), (0 bytes).
+    Removing esp8266.o(.ARM.exidx.text.ESP8266_Init), (8 bytes).
+    Removing esp8266.o(.ARM.exidx.text.ESP8266_IRQHandler), (8 bytes).
+    Removing esp8266.o(.ARM.exidx.text.ESP8266_ClearBuffer), (8 bytes).
+    Removing esp8266.o(.ARM.exidx.text.ESP8266_SendString), (8 bytes).
+    Removing esp8266.o(.ARM.exidx.text.ESP8266_SendBytes), (8 bytes).
+    Removing esp8266.o(.ARM.exidx.text.ESP8266_BufferContains), (8 bytes).
+    Removing esp8266.o(.ARM.exidx.text.ESP8266_PrintBuffer), (8 bytes).
+    Removing esp8266.o(.ARM.exidx.text.ESP8266_WaitInputIdle), (8 bytes).
+    Removing esp8266.o(.ARM.exidx.text.ESP8266_WaitFor), (8 bytes).
+    Removing esp8266.o(.ARM.exidx.text.ESP8266_SendCommandWait), (8 bytes).
+    Removing esp8266.o(.ARM.exidx.text.ESP8266_ReadMqttMessage), (8 bytes).
+    Removing onenet_mqtt.o(.text), (0 bytes).
+    Removing onenet_mqtt.o(.ARM.exidx.text.OneNET_ReplySetSuccess), (8 bytes).
+    Removing onenet_mqtt.o(.ARM.exidx.text.OneNET_Copy), (8 bytes).
+    Removing onenet_mqtt.o(.ARM.exidx.text.OneNET_Append), (8 bytes).
+    Removing onenet_mqtt.o(.ARM.exidx.text.OneNET_MqttRawPublish), (8 bytes).
+    Removing onenet_mqtt.o(.ARM.exidx.text.OneNET_ConnectWifi), (8 bytes).
+    Removing onenet_mqtt.o(.ARM.exidx.text.OneNET_ConnectMqtt), (8 bytes).
+    Removing onenet_mqtt.o(.ARM.exidx.text.OneNET_AppendInt), (8 bytes).
+    Removing onenet_mqtt.o(.ARM.exidx.text.OneNET_SocketSendPacket), (8 bytes).
+    Removing onenet_mqtt.o(.ARM.exidx.text.OneNET_Subscribe), (8 bytes).
+    Removing onenet_mqtt.o(.ARM.exidx.text.OneNET_PostAlarmEnables), (8 bytes).
+    Removing onenet_mqtt.o(.ARM.exidx.text.OneNET_PostProperties), (8 bytes).
+    Removing onenet_mqtt.o(.ARM.exidx.text.OneNET_ProcessSetMessage), (8 bytes).
+    Removing onenet_mqtt.o(.ARM.exidx.text.OneNET_StrContains), (8 bytes).
+    Removing onenet_mqtt.o(.ARM.exidx.text.OneNET_ReadJsonBool), (8 bytes).
+    Removing onenet_mqtt.o(.rodata.str1.4), (19 bytes).
+    Removing stm32f10x_rcc.o(.text), (0 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_DeInit), (66 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_DeInit), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_HSEConfig), (50 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_HSEConfig), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_WaitForHSEStartUp), (114 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_WaitForHSEStartUp), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_GetFlagStatus), (38 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_GetFlagStatus), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_AdjustHSICalibrationValue), (22 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_AdjustHSICalibrationValue), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_HSICmd), (10 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_HSICmd), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_PLLConfig), (22 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_PLLConfig), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_PLLCmd), (10 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_PLLCmd), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_SYSCLKConfig), (20 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_SYSCLKConfig), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_GetSYSCLKSource), (16 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_GetSYSCLKSource), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_HCLKConfig), (20 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_HCLKConfig), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_PCLK1Config), (20 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_PCLK1Config), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_PCLK2Config), (22 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_PCLK2Config), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_ITConfig), (24 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_ITConfig), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_USBCLKConfig), (10 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_USBCLKConfig), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_ADCCLKConfig), (20 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_ADCCLKConfig), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_LSEConfig), (38 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_LSEConfig), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_LSICmd), (12 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_LSICmd), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_RTCCLKConfig), (16 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_RTCCLKConfig), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_RTCCLKCmd), (12 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_RTCCLKCmd), (8 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_GetClocksFreq), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_AHBPeriphClockCmd), (24 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_AHBPeriphClockCmd), (8 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_APB2PeriphClockCmd), (8 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_APB1PeriphClockCmd), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_APB2PeriphResetCmd), (24 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_APB2PeriphResetCmd), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_APB1PeriphResetCmd), (24 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_APB1PeriphResetCmd), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_BackupResetCmd), (12 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_BackupResetCmd), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_ClockSecuritySystemCmd), (10 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_ClockSecuritySystemCmd), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_MCOConfig), (12 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_MCOConfig), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_ClearFlag), (18 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_ClearFlag), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_GetITStatus), (18 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_GetITStatus), (8 bytes).
+    Removing stm32f10x_rcc.o(.text.RCC_ClearITPendingBit), (12 bytes).
+    Removing stm32f10x_rcc.o(.ARM.exidx.text.RCC_ClearITPendingBit), (8 bytes).
+    Removing stm32f10x_gpio.o(.text), (0 bytes).
+    Removing stm32f10x_gpio.o(.text.GPIO_DeInit), (76 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_DeInit), (8 bytes).
+    Removing stm32f10x_gpio.o(.text.GPIO_AFIODeInit), (22 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_AFIODeInit), (8 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_Init), (8 bytes).
+    Removing stm32f10x_gpio.o(.text.GPIO_StructInit), (12 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_StructInit), (8 bytes).
+    Removing stm32f10x_gpio.o(.text.GPIO_ReadInputDataBit), (10 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_ReadInputDataBit), (8 bytes).
+    Removing stm32f10x_gpio.o(.text.GPIO_ReadInputData), (6 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_ReadInputData), (8 bytes).
+    Removing stm32f10x_gpio.o(.text.GPIO_ReadOutputDataBit), (10 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_ReadOutputDataBit), (8 bytes).
+    Removing stm32f10x_gpio.o(.text.GPIO_ReadOutputData), (6 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_ReadOutputData), (8 bytes).
+    Removing stm32f10x_gpio.o(.text.GPIO_SetBits), (4 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_SetBits), (8 bytes).
+    Removing stm32f10x_gpio.o(.text.GPIO_ResetBits), (4 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_ResetBits), (8 bytes).
+    Removing stm32f10x_gpio.o(.text.GPIO_WriteBit), (12 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_WriteBit), (8 bytes).
+    Removing stm32f10x_gpio.o(.text.GPIO_Write), (4 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_Write), (8 bytes).
+    Removing stm32f10x_gpio.o(.text.GPIO_PinLockConfig), (16 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_PinLockConfig), (8 bytes).
+    Removing stm32f10x_gpio.o(.text.GPIO_EventOutputConfig), (30 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_EventOutputConfig), (8 bytes).
+    Removing stm32f10x_gpio.o(.text.GPIO_EventOutputCmd), (10 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_EventOutputCmd), (8 bytes).
+    Removing stm32f10x_gpio.o(.text.GPIO_PinRemapConfig), (132 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_PinRemapConfig), (8 bytes).
+    Removing stm32f10x_gpio.o(.text.GPIO_EXTILineConfig), (54 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_EXTILineConfig), (8 bytes).
+    Removing stm32f10x_gpio.o(.text.GPIO_ETH_MediaInterfaceConfig), (10 bytes).
+    Removing stm32f10x_gpio.o(.ARM.exidx.text.GPIO_ETH_MediaInterfaceConfig), (8 bytes).
+    Removing misc.o(.text), (0 bytes).
+    Removing misc.o(.ARM.exidx.text.NVIC_PriorityGroupConfig), (8 bytes).
+    Removing misc.o(.ARM.exidx.text.NVIC_Init), (8 bytes).
+    Removing misc.o(.text.NVIC_SetVectorTable), (24 bytes).
+    Removing misc.o(.ARM.exidx.text.NVIC_SetVectorTable), (8 bytes).
+    Removing misc.o(.text.NVIC_SystemLPConfig), (24 bytes).
+    Removing misc.o(.ARM.exidx.text.NVIC_SystemLPConfig), (8 bytes).
+    Removing misc.o(.text.SysTick_CLKSourceConfig), (24 bytes).
+    Removing misc.o(.ARM.exidx.text.SysTick_CLKSourceConfig), (8 bytes).
+    Removing stm32f10x_usart.o(.text), (0 bytes).
+    Removing stm32f10x_usart.o(.text.USART_DeInit), (198 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_DeInit), (8 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_Init), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_StructInit), (18 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_StructInit), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_ClockInit), (34 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_ClockInit), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_ClockStructInit), (8 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_ClockStructInit), (8 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_Cmd), (8 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_ITConfig), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_DMACmd), (16 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_DMACmd), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_SetAddress), (16 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_SetAddress), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_WakeUpConfig), (16 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_WakeUpConfig), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_ReceiverWakeUpCmd), (20 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_ReceiverWakeUpCmd), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_LINBreakDetectLengthConfig), (16 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_LINBreakDetectLengthConfig), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_LINCmd), (20 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_LINCmd), (8 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_SendData), (8 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_ReceiveData), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_SendBreak), (10 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_SendBreak), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_SetGuardTime), (16 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_SetGuardTime), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_SetPrescaler), (16 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_SetPrescaler), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_SmartCardCmd), (20 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_SmartCardCmd), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_SmartCardNACKCmd), (20 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_SmartCardNACKCmd), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_HalfDuplexCmd), (20 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_HalfDuplexCmd), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_OverSampling8Cmd), (20 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_OverSampling8Cmd), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_OneBitMethodCmd), (20 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_OneBitMethodCmd), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_IrDAConfig), (16 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_IrDAConfig), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_IrDACmd), (20 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_IrDACmd), (8 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_GetFlagStatus), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_ClearFlag), (6 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_ClearFlag), (8 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_GetITStatus), (8 bytes).
+    Removing stm32f10x_usart.o(.text.USART_ClearITPendingBit), (14 bytes).
+    Removing stm32f10x_usart.o(.ARM.exidx.text.USART_ClearITPendingBit), (8 bytes).
+    Removing system_stm32f10x.o(.text), (0 bytes).
+    Removing system_stm32f10x.o(.ARM.exidx.text.SystemInit), (8 bytes).
+    Removing system_stm32f10x.o(.text.SystemCoreClockUpdate), (92 bytes).
+    Removing system_stm32f10x.o(.ARM.exidx.text.SystemCoreClockUpdate), (8 bytes).
+    Removing system_stm32f10x.o(.rodata.AHBPrescTable), (16 bytes).
+    Removing startup_stm32f10x_hd.o(HEAP), (512 bytes).
+
+228 unused section(s) (total 5621 bytes) removed from the image.
+
+==============================================================================
+
+Image Symbol Table
+
+    Local Symbols
+
+    Symbol Name                              Value     Ov Type        Size  Object(Section)
+
+    ../../../STM32F10x_StdPeriph_Lib_V3.6.0/Libraries/CMSIS/CM3/DeviceSupport/ST/STM32F10x/startup/arm/startup_stm32f10x_hd.s 0x00000000   Number         0  startup_stm32f10x_hd.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry2.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry5.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11b.o ABSOLUTE
+    ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpya.o ABSOLUTE
+    ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpyb.o ABSOLUTE
+    bsp_usart.c                              0x00000000   Number         0  bsp_usart.o ABSOLUTE
+    dc.s                                     0x00000000   Number         0  dc.o ABSOLUTE
+    dht11.c                                  0x00000000   Number         0  dht11.o ABSOLUTE
+    esp8266.c                                0x00000000   Number         0  esp8266.o ABSOLUTE
+    handlers.s                               0x00000000   Number         0  handlers.o ABSOLUTE
+    init.s                                   0x00000000   Number         0  init.o ABSOLUTE
+    main.c                                   0x00000000   Number         0  main.o ABSOLUTE
+    misc.c                                   0x00000000   Number         0  misc.o ABSOLUTE
+    onenet_mqtt.c                            0x00000000   Number         0  onenet_mqtt.o ABSOLUTE
+    stm32f10x_gpio.c                         0x00000000   Number         0  stm32f10x_gpio.o ABSOLUTE
+    stm32f10x_it.c                           0x00000000   Number         0  stm32f10x_it.o ABSOLUTE
+    stm32f10x_rcc.c                          0x00000000   Number         0  stm32f10x_rcc.o ABSOLUTE
+    stm32f10x_usart.c                        0x00000000   Number         0  stm32f10x_usart.o ABSOLUTE
+    system_stm32f10x.c                       0x00000000   Number         0  system_stm32f10x.o ABSOLUTE
+    RESET                                    0x08000000   Section      304  startup_stm32f10x_hd.o(RESET)
+    .ARM.Collect$$$$00000000                 0x08000130   Section        0  entry.o(.ARM.Collect$$$$00000000)
+    .ARM.Collect$$$$00000001                 0x08000130   Section        4  entry2.o(.ARM.Collect$$$$00000001)
+    .ARM.Collect$$$$00000004                 0x08000134   Section        4  entry5.o(.ARM.Collect$$$$00000004)
+    .ARM.Collect$$$$00000008                 0x08000138   Section        0  entry7b.o(.ARM.Collect$$$$00000008)
+    .ARM.Collect$$$$0000000A                 0x08000138   Section        0  entry8b.o(.ARM.Collect$$$$0000000A)
+    .ARM.Collect$$$$0000000B                 0x08000138   Section        8  entry9a.o(.ARM.Collect$$$$0000000B)
+    __lit__00000000                          0x08000140   Data           4  entry2.o(.ARM.Collect$$$$00002712)
+    .ARM.Collect$$$$0000000D                 0x08000140   Section        0  entry10a.o(.ARM.Collect$$$$0000000D)
+    .ARM.Collect$$$$0000000F                 0x08000140   Section        0  entry11a.o(.ARM.Collect$$$$0000000F)
+    .ARM.Collect$$$$00002712                 0x08000140   Section        4  entry2.o(.ARM.Collect$$$$00002712)
+    .text                                    0x08000144   Section       36  startup_stm32f10x_hd.o(.text)
+    .text                                    0x08000168   Section        0  memcpya.o(.text)
+    .text                                    0x0800018c   Section       48  init.o(.text)
+    [Anonymous Symbol]                       0x080001bc   Section        0  stm32f10x_it.o(.text.BusFault_Handler)
+    [Anonymous Symbol]                       0x080001c0   Section        0  dht11.o(.text.DHT11_DelayMs)
+    [Anonymous Symbol]                       0x080002f8   Section        0  stm32f10x_it.o(.text.DebugMon_Handler)
+    [Anonymous Symbol]                       0x080002fc   Section        0  esp8266.o(.text.ESP8266_BufferContains)
+    [Anonymous Symbol]                       0x0800039c   Section        0  esp8266.o(.text.ESP8266_ClearBuffer)
+    [Anonymous Symbol]                       0x080003c4   Section        0  esp8266.o(.text.ESP8266_IRQHandler)
+    [Anonymous Symbol]                       0x0800041c   Section        0  esp8266.o(.text.ESP8266_Init)
+    [Anonymous Symbol]                       0x080004ac   Section        0  esp8266.o(.text.ESP8266_PrintBuffer)
+    [Anonymous Symbol]                       0x080004f0   Section        0  esp8266.o(.text.ESP8266_ReadMqttMessage)
+    [Anonymous Symbol]                       0x08000c14   Section        0  esp8266.o(.text.ESP8266_SendBytes)
+    [Anonymous Symbol]                       0x08000c3c   Section        0  esp8266.o(.text.ESP8266_SendCommandWait)
+    [Anonymous Symbol]                       0x08000d78   Section        0  esp8266.o(.text.ESP8266_SendString)
+    [Anonymous Symbol]                       0x08000da4   Section        0  esp8266.o(.text.ESP8266_WaitFor)
+    [Anonymous Symbol]                       0x08000e58   Section        0  esp8266.o(.text.ESP8266_WaitInputIdle)
+    [Anonymous Symbol]                       0x08000e9c   Section        0  stm32f10x_gpio.o(.text.GPIO_Init)
+    [Anonymous Symbol]                       0x080011c8   Section        0  bsp_usart.o(.text.Gateway_FetchLine)
+    [Anonymous Symbol]                       0x08001290   Section        0  bsp_usart.o(.text.Gateway_PrintLine)
+    [Anonymous Symbol]                       0x0800139c   Section        0  bsp_usart.o(.text.Gateway_SendAlarmMode)
+    [Anonymous Symbol]                       0x0800148c   Section        0  bsp_usart.o(.text.Gateway_SendNodeAlarmEnable)
+    [Anonymous Symbol]                       0x08001668   Section        0  bsp_usart.o(.text.Gateway_SendNodeAlarmState)
+    [Anonymous Symbol]                       0x08001844   Section        0  bsp_usart.o(.text.Gateway_UART4_IRQHandler)
+    [Anonymous Symbol]                       0x080018c0   Section        0  bsp_usart.o(.text.Gateway_USART_Init)
+    [Anonymous Symbol]                       0x080019a0   Section        0  stm32f10x_it.o(.text.HardFault_Handler)
+    [Anonymous Symbol]                       0x080019a4   Section        0  stm32f10x_it.o(.text.MemManage_Handler)
+    [Anonymous Symbol]                       0x080019a8   Section        0  stm32f10x_it.o(.text.NMI_Handler)
+    [Anonymous Symbol]                       0x080019ac   Section        0  misc.o(.text.NVIC_Init)
+    [Anonymous Symbol]                       0x08001a0c   Section        0  misc.o(.text.NVIC_PriorityGroupConfig)
+    OneNET_Append                            0x08001a21   Thumb Code   190  onenet_mqtt.o(.text.OneNET_Append)
+    [Anonymous Symbol]                       0x08001a20   Section        0  onenet_mqtt.o(.text.OneNET_Append)
+    OneNET_AppendInt                         0x08001ae1   Thumb Code   320  onenet_mqtt.o(.text.OneNET_AppendInt)
+    [Anonymous Symbol]                       0x08001ae0   Section        0  onenet_mqtt.o(.text.OneNET_AppendInt)
+    [Anonymous Symbol]                       0x08001c24   Section        0  onenet_mqtt.o(.text.OneNET_ConnectMqtt)
+    [Anonymous Symbol]                       0x0800200c   Section        0  onenet_mqtt.o(.text.OneNET_ConnectWifi)
+    OneNET_Copy                              0x08002579   Thumb Code   156  onenet_mqtt.o(.text.OneNET_Copy)
+    [Anonymous Symbol]                       0x08002578   Section        0  onenet_mqtt.o(.text.OneNET_Copy)
+    OneNET_MqttRawPublish                    0x08002615   Thumb Code   510  onenet_mqtt.o(.text.OneNET_MqttRawPublish)
+    [Anonymous Symbol]                       0x08002614   Section        0  onenet_mqtt.o(.text.OneNET_MqttRawPublish)
+    [Anonymous Symbol]                       0x08002814   Section        0  onenet_mqtt.o(.text.OneNET_PostAlarmEnables)
+    [Anonymous Symbol]                       0x080028f4   Section        0  onenet_mqtt.o(.text.OneNET_PostProperties)
+    [Anonymous Symbol]                       0x08002b50   Section        0  onenet_mqtt.o(.text.OneNET_ProcessSetMessage)
+    OneNET_ReadJsonBool                      0x08003305   Thumb Code   420  onenet_mqtt.o(.text.OneNET_ReadJsonBool)
+    [Anonymous Symbol]                       0x08003304   Section        0  onenet_mqtt.o(.text.OneNET_ReadJsonBool)
+    [Anonymous Symbol]                       0x080034a8   Section        0  onenet_mqtt.o(.text.OneNET_ReplySetSuccess)
+    OneNET_SocketSendPacket                  0x0800353d   Thumb Code   260  onenet_mqtt.o(.text.OneNET_SocketSendPacket)
+    [Anonymous Symbol]                       0x0800353c   Section        0  onenet_mqtt.o(.text.OneNET_SocketSendPacket)
+    OneNET_StrContains                       0x08003695   Thumb Code   142  onenet_mqtt.o(.text.OneNET_StrContains)
+    [Anonymous Symbol]                       0x08003694   Section        0  onenet_mqtt.o(.text.OneNET_StrContains)
+    [Anonymous Symbol]                       0x08003724   Section        0  onenet_mqtt.o(.text.OneNET_Subscribe)
+    [Anonymous Symbol]                       0x08003a7c   Section        0  stm32f10x_it.o(.text.PendSV_Handler)
+    [Anonymous Symbol]                       0x08003a80   Section        0  stm32f10x_rcc.o(.text.RCC_APB1PeriphClockCmd)
+    [Anonymous Symbol]                       0x08003a98   Section        0  stm32f10x_rcc.o(.text.RCC_APB2PeriphClockCmd)
+    [Anonymous Symbol]                       0x08003ab0   Section        0  stm32f10x_rcc.o(.text.RCC_GetClocksFreq)
+    ReportAlarmEnables                       0x08003b3d   Thumb Code   142  main.o(.text.ReportAlarmEnables)
+    [Anonymous Symbol]                       0x08003b3c   Section        0  main.o(.text.ReportAlarmEnables)
+    [Anonymous Symbol]                       0x08003bcc   Section        0  stm32f10x_it.o(.text.SVC_Handler)
+    SyncAlarmToZigbee                        0x08003bd1   Thumb Code   250  main.o(.text.SyncAlarmToZigbee)
+    [Anonymous Symbol]                       0x08003bd0   Section        0  main.o(.text.SyncAlarmToZigbee)
+    [Anonymous Symbol]                       0x08003ccc   Section        0  stm32f10x_it.o(.text.SysTick_Handler)
+    [Anonymous Symbol]                       0x08003cd0   Section        0  system_stm32f10x.o(.text.SystemInit)
+    [Anonymous Symbol]                       0x08003e18   Section        0  stm32f10x_it.o(.text.UART4_IRQHandler)
+    [Anonymous Symbol]                       0x08003e1c   Section        0  stm32f10x_it.o(.text.USART2_IRQHandler)
+    [Anonymous Symbol]                       0x08003e20   Section        0  stm32f10x_usart.o(.text.USART_Cmd)
+    [Anonymous Symbol]                       0x08003e34   Section        0  stm32f10x_usart.o(.text.USART_GetFlagStatus)
+    [Anonymous Symbol]                       0x08003e40   Section        0  stm32f10x_usart.o(.text.USART_GetITStatus)
+    [Anonymous Symbol]                       0x08003e74   Section        0  stm32f10x_usart.o(.text.USART_ITConfig)
+    [Anonymous Symbol]                       0x08003ea4   Section        0  stm32f10x_usart.o(.text.USART_Init)
+    [Anonymous Symbol]                       0x08003f5c   Section        0  stm32f10x_usart.o(.text.USART_ReceiveData)
+    [Anonymous Symbol]                       0x08003f64   Section        0  bsp_usart.o(.text.USART_SendByte)
+    [Anonymous Symbol]                       0x08003f7c   Section        0  stm32f10x_usart.o(.text.USART_SendData)
+    [Anonymous Symbol]                       0x08003f84   Section        0  bsp_usart.o(.text.USART_SendString)
+    [Anonymous Symbol]                       0x08003fb4   Section        0  stm32f10x_it.o(.text.UsageFault_Handler)
+    [Anonymous Symbol]                       0x08003fb8   Section        0  main.o(.text.main)
+    i.__scatterload_copy                     0x08005668   Section       14  handlers.o(i.__scatterload_copy)
+    i.__scatterload_null                     0x08005676   Section        2  handlers.o(i.__scatterload_null)
+    i.__scatterload_zeroinit                 0x08005678   Section       14  handlers.o(i.__scatterload_zeroinit)
+    ADCPrescTable                            0x08005686   Data           4  stm32f10x_rcc.o(.rodata.ADCPrescTable)
+    [Anonymous Symbol]                       0x08005686   Section        0  stm32f10x_rcc.o(.rodata.ADCPrescTable)
+    APBAHBPrescTable                         0x0800568a   Data          16  stm32f10x_rcc.o(.rodata.APBAHBPrescTable)
+    [Anonymous Symbol]                       0x0800568a   Section        0  stm32f10x_rcc.o(.rodata.APBAHBPrescTable)
+    .L.str.9                                 0x0800569a   Data          17  main.o(.rodata.str1.1)
+    [Anonymous Symbol]                       0x0800569a   Section        0  main.o(.rodata.str1.1)
+    .L.str.11                                0x080056ab   Data          22  main.o(.rodata.str1.1)
+    .L.str.7                                 0x080056c1   Data          17  main.o(.rodata.str1.1)
+    .L.str.32                                0x080056d2   Data          17  main.o(.rodata.str1.1)
+    .L.str.8                                 0x080056e3   Data          21  main.o(.rodata.str1.1)
+    .L.str.10                                0x080056f8   Data          26  main.o(.rodata.str1.1)
+    .L.str.6                                 0x08005712   Data          21  main.o(.rodata.str1.1)
+    .L.str.33                                0x08005727   Data          21  main.o(.rodata.str1.1)
+    .L.str.19                                0x0800573c   Data          34  main.o(.rodata.str1.1)
+    .L.str                                   0x0800575e   Data          29  main.o(.rodata.str1.1)
+    .L.str.43                                0x0800577b   Data           2  main.o(.rodata.str1.1)
+    .L.str.27                                0x0800577d   Data           2  main.o(.rodata.str1.1)
+    .L.str.83                                0x0800577d   Data           2  main.o(.rodata.str1.1)
+    .L.str.15                                0x0800577f   Data          17  main.o(.rodata.str1.1)
+    .L.str.18                                0x08005790   Data           5  main.o(.rodata.str1.1)
+    .L.str.12                                0x08005795   Data          13  main.o(.rodata.str1.1)
+    .L.str.25                                0x080057a2   Data          23  main.o(.rodata.str1.1)
+    .L.str.28                                0x080057b9   Data          17  main.o(.rodata.str1.1)
+    .L.str.29                                0x080057ca   Data          14  main.o(.rodata.str1.1)
+    .L.str.31                                0x080057d8   Data          14  main.o(.rodata.str1.1)
+    .L.str.30                                0x080057e6   Data           8  main.o(.rodata.str1.1)
+    .L.str.17                                0x080057ee   Data           4  main.o(.rodata.str1.1)
+    .L.str.13                                0x080057f2   Data           6  main.o(.rodata.str1.1)
+    .L.str.16                                0x080057f8   Data           3  main.o(.rodata.str1.1)
+    .L.str.14                                0x080057fb   Data           7  main.o(.rodata.str1.1)
+    .L.str.38                                0x08005802   Data           6  main.o(.rodata.str1.1)
+    .L.str.67                                0x08005802   Data           6  main.o(.rodata.str1.1)
+    .L.str.37                                0x08005808   Data           5  main.o(.rodata.str1.1)
+    .L.str.66                                0x08005808   Data           5  main.o(.rodata.str1.1)
+    .L.str.3                                 0x0800580d   Data          50  main.o(.rodata.str1.1)
+    .L.str.39                                0x0800583f   Data          17  onenet_mqtt.o(.rodata.str1.1)
+    [Anonymous Symbol]                       0x0800583f   Section        0  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.23                                0x08005850   Data          16  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.12                                0x08005860   Data          22  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.22                                0x08005876   Data          21  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.53                                0x0800588b   Data          19  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.35                                0x0800589e   Data          28  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.26                                0x080058ba   Data          28  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.55                                0x080058d6   Data          24  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.36                                0x080058ee   Data          22  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.50                                0x08005904   Data          17  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.38                                0x08005915   Data          30  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.11                                0x08005933   Data          21  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.21                                0x08005948   Data          20  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.52                                0x0800595c   Data          23  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.49                                0x08005970   Data           3  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.5                                 0x08005970   Data           3  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.80                                0x08005973   Data           5  onenet_mqtt.o(.rodata.str1.1)
+    .L.str                                   0x08005978   Data           8  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.16                                0x08005980   Data           2  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.10                                0x08005982   Data          13  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.28                                0x0800598f   Data          15  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.47                                0x0800599e   Data          15  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.26                                0x080059ab   Data           2  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.82                                0x080059ab   Data           2  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.48                                0x080059ad   Data          15  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.25                                0x080059bc   Data           8  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.73                                0x080059c4   Data          29  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.70                                0x080059e1   Data          26  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.72                                0x080059fb   Data          22  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.71                                0x08005a11   Data          25  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.68                                0x08005a2a   Data          29  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.74                                0x08005a47   Data          28  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.14                                0x08005a63   Data           9  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.81                                0x08005a6a   Data           2  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.24                                0x08005a6c   Data           9  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.15                                0x08005a75   Data           5  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.59                                0x08005a7a   Data         126  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.4                                 0x08005af8   Data           3  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.19                                0x08005afb   Data          19  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.51                                0x08005b0e   Data           3  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.13                                0x08005b11   Data          15  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.20                                0x08005b20   Data          20  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.46                                0x08005b34   Data          13  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.37                                0x08005b41   Data          18  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.43                                0x08005b53   Data          44  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.64                                0x08005b7f   Data          29  onenet_mqtt.o(.rodata.str1.1)
+    .L.str.69                                0x08005b9c   Data           4  onenet_mqtt.o(.rodata.str1.1)
+    .L_MergedGlobals                         0x20000000   Data          52  main.o(.data..L_MergedGlobals)
+    [Anonymous Symbol]                       0x20000000   Section        0  main.o(.data..L_MergedGlobals)
+    zigbeeAlarmModeState                     0x20000003   Data           1  main.o(.data..L_MergedGlobals)
+    zigbeeAlarmState                         0x20000004   Data           1  main.o(.data..L_MergedGlobals)
+    sensorData                               0x20000010   Data          36  main.o(.data..L_MergedGlobals)
+    onenetPacketId                           0x20000038   Data           2  onenet_mqtt.o(.data.onenetPacketId)
+    [Anonymous Symbol]                       0x20000038   Section        0  onenet_mqtt.o(.data.onenetPacketId)
+    onenetPostId                             0x2000003a   Data           2  onenet_mqtt.o(.data.onenetPostId)
+    [Anonymous Symbol]                       0x2000003a   Section        0  onenet_mqtt.o(.data.onenetPostId)
+    .L_MergedGlobals                         0x20000040   Data          68  bsp_usart.o(.bss..L_MergedGlobals)
+    uart4LineReady                           0x20000040   Data           1  bsp_usart.o(.bss..L_MergedGlobals)
+    [Anonymous Symbol]                       0x20000040   Section        0  bsp_usart.o(.bss..L_MergedGlobals)
+    uart4LineLen                             0x20000042   Data           2  bsp_usart.o(.bss..L_MergedGlobals)
+    uart4Line                                0x20000044   Data          64  bsp_usart.o(.bss..L_MergedGlobals)
+    espRxBuffer                              0x20000084   Data        1024  esp8266.o(.bss.espRxBuffer)
+    [Anonymous Symbol]                       0x20000084   Section        0  esp8266.o(.bss.espRxBuffer)
+    espRxLen                                 0x20000484   Data           2  esp8266.o(.bss.espRxLen)
+    [Anonymous Symbol]                       0x20000484   Section        0  esp8266.o(.bss.espRxLen)
+    onenetCmd                                0x20000486   Data         256  onenet_mqtt.o(.bss.onenetCmd)
+    [Anonymous Symbol]                       0x20000486   Section        0  onenet_mqtt.o(.bss.onenetCmd)
+    onenetJson                               0x20000586   Data         512  onenet_mqtt.o(.bss.onenetJson)
+    [Anonymous Symbol]                       0x20000586   Section        0  onenet_mqtt.o(.bss.onenetJson)
+    onenetPacket                             0x20000786   Data         768  onenet_mqtt.o(.bss.onenetPacket)
+    [Anonymous Symbol]                       0x20000786   Section        0  onenet_mqtt.o(.bss.onenetPacket)
+    STACK                                    0x20000a88   Section     1024  startup_stm32f10x_hd.o(STACK)
+
+    Global Symbols
+
+    Symbol Name                              Value     Ov Type        Size  Object(Section)
+
+    BuildAttributes$$THM_ISAv4$P$D$K$B$S$PE$A:L22UL41UL21$X:L11$S22US41US21$IEEE1$IW$~IW$USESV6$~STKCKD$USESV7$~SHL$OTIME$EBA8$MICROLIB$REQ8$PRES8$EABIv2 0x00000000   Number         0  anon$$obj.o ABSOLUTE
+    __cpp_initialize__aeabi_                  - Undefined Weak Reference
+    __cxa_finalize                            - Undefined Weak Reference
+    __decompress                              - Undefined Weak Reference
+    _clock_init                               - Undefined Weak Reference
+    _microlib_exit                            - Undefined Weak Reference
+    __Vectors_Size                           0x00000130   Number         0  startup_stm32f10x_hd.o ABSOLUTE
+    __Vectors                                0x08000000   Data           4  startup_stm32f10x_hd.o(RESET)
+    __Vectors_End                            0x08000130   Data           0  startup_stm32f10x_hd.o(RESET)
+    __main                                   0x08000131   Thumb Code     0  entry.o(.ARM.Collect$$$$00000000)
+    _main_stk                                0x08000131   Thumb Code     0  entry2.o(.ARM.Collect$$$$00000001)
+    _main_scatterload                        0x08000135   Thumb Code     0  entry5.o(.ARM.Collect$$$$00000004)
+    __main_after_scatterload                 0x08000139   Thumb Code     0  entry5.o(.ARM.Collect$$$$00000004)
+    _main_clock                              0x08000139   Thumb Code     0  entry7b.o(.ARM.Collect$$$$00000008)
+    _main_cpp_init                           0x08000139   Thumb Code     0  entry8b.o(.ARM.Collect$$$$0000000A)
+    _main_init                               0x08000139   Thumb Code     0  entry9a.o(.ARM.Collect$$$$0000000B)
+    __rt_final_cpp                           0x08000141   Thumb Code     0  entry10a.o(.ARM.Collect$$$$0000000D)
+    __rt_final_exit                          0x08000141   Thumb Code     0  entry11a.o(.ARM.Collect$$$$0000000F)
+    Reset_Handler                            0x08000145   Thumb Code     8  startup_stm32f10x_hd.o(.text)
+    ADC1_2_IRQHandler                        0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    ADC3_IRQHandler                          0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    CAN1_RX1_IRQHandler                      0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    CAN1_SCE_IRQHandler                      0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    DMA1_Channel1_IRQHandler                 0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    DMA1_Channel2_IRQHandler                 0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    DMA1_Channel3_IRQHandler                 0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    DMA1_Channel4_IRQHandler                 0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    DMA1_Channel5_IRQHandler                 0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    DMA1_Channel6_IRQHandler                 0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    DMA1_Channel7_IRQHandler                 0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    DMA2_Channel1_IRQHandler                 0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    DMA2_Channel2_IRQHandler                 0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    DMA2_Channel3_IRQHandler                 0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    DMA2_Channel4_5_IRQHandler               0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    EXTI0_IRQHandler                         0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    EXTI15_10_IRQHandler                     0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    EXTI1_IRQHandler                         0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    EXTI2_IRQHandler                         0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    EXTI3_IRQHandler                         0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    EXTI4_IRQHandler                         0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    EXTI9_5_IRQHandler                       0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    FLASH_IRQHandler                         0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    FSMC_IRQHandler                          0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    I2C1_ER_IRQHandler                       0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    I2C1_EV_IRQHandler                       0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    I2C2_ER_IRQHandler                       0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    I2C2_EV_IRQHandler                       0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    PVD_IRQHandler                           0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    RCC_IRQHandler                           0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    RTCAlarm_IRQHandler                      0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    RTC_IRQHandler                           0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    SDIO_IRQHandler                          0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    SPI1_IRQHandler                          0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    SPI2_IRQHandler                          0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    SPI3_IRQHandler                          0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    TAMPER_IRQHandler                        0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    TIM1_BRK_IRQHandler                      0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    TIM1_CC_IRQHandler                       0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    TIM1_TRG_COM_IRQHandler                  0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    TIM1_UP_IRQHandler                       0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    TIM2_IRQHandler                          0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    TIM3_IRQHandler                          0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    TIM4_IRQHandler                          0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    TIM5_IRQHandler                          0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    TIM6_IRQHandler                          0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    TIM7_IRQHandler                          0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    TIM8_BRK_IRQHandler                      0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    TIM8_CC_IRQHandler                       0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    TIM8_TRG_COM_IRQHandler                  0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    TIM8_UP_IRQHandler                       0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    UART5_IRQHandler                         0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    USART1_IRQHandler                        0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    USART3_IRQHandler                        0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    USBWakeUp_IRQHandler                     0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    USB_HP_CAN1_TX_IRQHandler                0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    USB_LP_CAN1_RX0_IRQHandler               0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    WWDG_IRQHandler                          0x0800015f   Thumb Code     0  startup_stm32f10x_hd.o(.text)
+    __aeabi_memcpy                           0x08000169   Thumb Code    36  memcpya.o(.text)
+    __aeabi_memcpy4                          0x08000169   Thumb Code     0  memcpya.o(.text)
+    __aeabi_memcpy8                          0x08000169   Thumb Code     0  memcpya.o(.text)
+    __scatterload                            0x0800018d   Thumb Code    38  init.o(.text)
+    __scatterload_rt2                        0x0800018d   Thumb Code     0  init.o(.text)
+    BusFault_Handler                         0x080001bd   Thumb Code     2  stm32f10x_it.o(.text.BusFault_Handler)
+    DHT11_DelayMs                            0x080001c1   Thumb Code   310  dht11.o(.text.DHT11_DelayMs)
+    DebugMon_Handler                         0x080002f9   Thumb Code     2  stm32f10x_it.o(.text.DebugMon_Handler)
+    ESP8266_BufferContains                   0x080002fd   Thumb Code   158  esp8266.o(.text.ESP8266_BufferContains)
+    ESP8266_ClearBuffer                      0x0800039d   Thumb Code    40  esp8266.o(.text.ESP8266_ClearBuffer)
+    ESP8266_IRQHandler                       0x080003c5   Thumb Code    88  esp8266.o(.text.ESP8266_IRQHandler)
+    ESP8266_Init                             0x0800041d   Thumb Code   144  esp8266.o(.text.ESP8266_Init)
+    ESP8266_PrintBuffer                      0x080004ad   Thumb Code    44  esp8266.o(.text.ESP8266_PrintBuffer)
+    ESP8266_ReadMqttMessage                  0x080004f1   Thumb Code  1828  esp8266.o(.text.ESP8266_ReadMqttMessage)
+    ESP8266_SendBytes                        0x08000c15   Thumb Code    40  esp8266.o(.text.ESP8266_SendBytes)
+    ESP8266_SendCommandWait                  0x08000c3d   Thumb Code   316  esp8266.o(.text.ESP8266_SendCommandWait)
+    ESP8266_SendString                       0x08000d79   Thumb Code    42  esp8266.o(.text.ESP8266_SendString)
+    ESP8266_WaitFor                          0x08000da5   Thumb Code   178  esp8266.o(.text.ESP8266_WaitFor)
+    ESP8266_WaitInputIdle                    0x08000e59   Thumb Code    68  esp8266.o(.text.ESP8266_WaitInputIdle)
+    GPIO_Init                                0x08000e9d   Thumb Code   810  stm32f10x_gpio.o(.text.GPIO_Init)
+    Gateway_FetchLine                        0x080011c9   Thumb Code   200  bsp_usart.o(.text.Gateway_FetchLine)
+    Gateway_PrintLine                        0x08001291   Thumb Code   266  bsp_usart.o(.text.Gateway_PrintLine)
+    Gateway_SendAlarmMode                    0x0800139d   Thumb Code   184  bsp_usart.o(.text.Gateway_SendAlarmMode)
+    Gateway_SendNodeAlarmEnable              0x0800148d   Thumb Code   364  bsp_usart.o(.text.Gateway_SendNodeAlarmEnable)
+    Gateway_SendNodeAlarmState               0x08001669   Thumb Code   364  bsp_usart.o(.text.Gateway_SendNodeAlarmState)
+    Gateway_UART4_IRQHandler                 0x08001845   Thumb Code   122  bsp_usart.o(.text.Gateway_UART4_IRQHandler)
+    Gateway_USART_Init                       0x080018c1   Thumb Code   222  bsp_usart.o(.text.Gateway_USART_Init)
+    HardFault_Handler                        0x080019a1   Thumb Code     2  stm32f10x_it.o(.text.HardFault_Handler)
+    MemManage_Handler                        0x080019a5   Thumb Code     2  stm32f10x_it.o(.text.MemManage_Handler)
+    NMI_Handler                              0x080019a9   Thumb Code     2  stm32f10x_it.o(.text.NMI_Handler)
+    NVIC_Init                                0x080019ad   Thumb Code    96  misc.o(.text.NVIC_Init)
+    NVIC_PriorityGroupConfig                 0x08001a0d   Thumb Code    20  misc.o(.text.NVIC_PriorityGroupConfig)
+    OneNET_ConnectMqtt                       0x08001c25   Thumb Code   856  onenet_mqtt.o(.text.OneNET_ConnectMqtt)
+    OneNET_ConnectWifi                       0x0800200d   Thumb Code  1232  onenet_mqtt.o(.text.OneNET_ConnectWifi)
+    OneNET_PostAlarmEnables                  0x08002815   Thumb Code   196  onenet_mqtt.o(.text.OneNET_PostAlarmEnables)
+    OneNET_PostProperties                    0x080028f5   Thumb Code   468  onenet_mqtt.o(.text.OneNET_PostProperties)
+    OneNET_ProcessSetMessage                 0x08002b51   Thumb Code  1970  onenet_mqtt.o(.text.OneNET_ProcessSetMessage)
+    OneNET_ReplySetSuccess                   0x080034a9   Thumb Code    64  onenet_mqtt.o(.text.OneNET_ReplySetSuccess)
+    OneNET_Subscribe                         0x08003725   Thumb Code   736  onenet_mqtt.o(.text.OneNET_Subscribe)
+    PendSV_Handler                           0x08003a7d   Thumb Code     2  stm32f10x_it.o(.text.PendSV_Handler)
+    RCC_APB1PeriphClockCmd                   0x08003a81   Thumb Code    24  stm32f10x_rcc.o(.text.RCC_APB1PeriphClockCmd)
+    RCC_APB2PeriphClockCmd                   0x08003a99   Thumb Code    24  stm32f10x_rcc.o(.text.RCC_APB2PeriphClockCmd)
+    RCC_GetClocksFreq                        0x08003ab1   Thumb Code   140  stm32f10x_rcc.o(.text.RCC_GetClocksFreq)
+    SVC_Handler                              0x08003bcd   Thumb Code     2  stm32f10x_it.o(.text.SVC_Handler)
+    SysTick_Handler                          0x08003ccd   Thumb Code     2  stm32f10x_it.o(.text.SysTick_Handler)
+    SystemInit                               0x08003cd1   Thumb Code   326  system_stm32f10x.o(.text.SystemInit)
+    UART4_IRQHandler                         0x08003e19   Thumb Code     4  stm32f10x_it.o(.text.UART4_IRQHandler)
+    USART2_IRQHandler                        0x08003e1d   Thumb Code     4  stm32f10x_it.o(.text.USART2_IRQHandler)
+    USART_Cmd                                0x08003e21   Thumb Code    20  stm32f10x_usart.o(.text.USART_Cmd)
+    USART_GetFlagStatus                      0x08003e35   Thumb Code    10  stm32f10x_usart.o(.text.USART_GetFlagStatus)
+    USART_GetITStatus                        0x08003e41   Thumb Code    50  stm32f10x_usart.o(.text.USART_GetITStatus)
+    USART_ITConfig                           0x08003e75   Thumb Code    46  stm32f10x_usart.o(.text.USART_ITConfig)
+    USART_Init                               0x08003ea5   Thumb Code   182  stm32f10x_usart.o(.text.USART_Init)
+    USART_ReceiveData                        0x08003f5d   Thumb Code     8  stm32f10x_usart.o(.text.USART_ReceiveData)
+    USART_SendByte                           0x08003f65   Thumb Code    22  bsp_usart.o(.text.USART_SendByte)
+    USART_SendData                           0x08003f7d   Thumb Code     8  stm32f10x_usart.o(.text.USART_SendData)
+    USART_SendString                         0x08003f85   Thumb Code    46  bsp_usart.o(.text.USART_SendString)
+    UsageFault_Handler                       0x08003fb5   Thumb Code     2  stm32f10x_it.o(.text.UsageFault_Handler)
+    main                                     0x08003fb9   Thumb Code  5664  main.o(.text.main)
+    __scatterload_copy                       0x08005669   Thumb Code    14  handlers.o(i.__scatterload_copy)
+    __scatterload_null                       0x08005677   Thumb Code     2  handlers.o(i.__scatterload_null)
+    __scatterload_zeroinit                   0x08005679   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
+    Region$$Table$$Base                      0x08005ba0   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x08005bc0   Number         0  anon$$obj.o(Region$$Table)
+    g_alarm_enable                           0x20000000   Data           1  main.o(.data..L_MergedGlobals)
+    g_alarm_enable_1                         0x20000001   Data           1  main.o(.data..L_MergedGlobals)
+    g_alarm_enable_2                         0x20000002   Data           1  main.o(.data..L_MergedGlobals)
+    g_temp_limit                             0x20000008   Data           4  main.o(.data..L_MergedGlobals)
+    g_humi_limit                             0x2000000c   Data           4  main.o(.data..L_MergedGlobals)
+    SystemCoreClock                          0x20000034   Data           4  system_stm32f10x.o(.data.SystemCoreClock)
+    __initial_sp                             0x20000e88   Data           0  startup_stm32f10x_hd.o(STACK)
+
+
+
+==============================================================================
+
+Memory Map of the image
+
+  Image Entry point : 0x08000131
+
+  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00005c00, Max: 0x00080000, ABSOLUTE)
+
+    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x00005bc0, Max: 0x00080000, ABSOLUTE)
+
+    Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x08000000   0x08000000   0x00000130   Data   RO          383    RESET               startup_stm32f10x_hd.o
+    0x08000130   0x08000130   0x00000000   Code   RO          390  * .ARM.Collect$$$$00000000  mc_w.l(entry.o)
+    0x08000130   0x08000130   0x00000004   Code   RO          397    .ARM.Collect$$$$00000001  mc_w.l(entry2.o)
+    0x08000134   0x08000134   0x00000004   Code   RO          400    .ARM.Collect$$$$00000004  mc_w.l(entry5.o)
+    0x08000138   0x08000138   0x00000000   Code   RO          402    .ARM.Collect$$$$00000008  mc_w.l(entry7b.o)
+    0x08000138   0x08000138   0x00000000   Code   RO          404    .ARM.Collect$$$$0000000A  mc_w.l(entry8b.o)
+    0x08000138   0x08000138   0x00000008   Code   RO          405    .ARM.Collect$$$$0000000B  mc_w.l(entry9a.o)
+    0x08000140   0x08000140   0x00000000   Code   RO          407    .ARM.Collect$$$$0000000D  mc_w.l(entry10a.o)
+    0x08000140   0x08000140   0x00000000   Code   RO          409    .ARM.Collect$$$$0000000F  mc_w.l(entry11a.o)
+    0x08000140   0x08000140   0x00000004   Code   RO          398    .ARM.Collect$$$$00002712  mc_w.l(entry2.o)
+    0x08000144   0x08000144   0x00000024   Code   RO          384    .text               startup_stm32f10x_hd.o
+    0x08000168   0x08000168   0x00000024   Code   RO          393    .text               mc_w.l(memcpya.o)
+    0x0800018c   0x0800018c   0x00000030   Code   RO          411    .text               mc_w.l(init.o)
+    0x080001bc   0x080001bc   0x00000002   Code   RO            8    .text.BusFault_Handler  stm32f10x_it.o
+    0x080001be   0x080001be   0x00000002   PAD
+    0x080001c0   0x080001c0   0x00000136   Code   RO           77    .text.DHT11_DelayMs  dht11.o
+    0x080002f6   0x080002f6   0x00000002   PAD
+    0x080002f8   0x080002f8   0x00000002   Code   RO           14    .text.DebugMon_Handler  stm32f10x_it.o
+    0x080002fa   0x080002fa   0x00000002   PAD
+    0x080002fc   0x080002fc   0x0000009e   Code   RO          101    .text.ESP8266_BufferContains  esp8266.o
+    0x0800039a   0x0800039a   0x00000002   PAD
+    0x0800039c   0x0800039c   0x00000028   Code   RO           95    .text.ESP8266_ClearBuffer  esp8266.o
+    0x080003c4   0x080003c4   0x00000058   Code   RO           93    .text.ESP8266_IRQHandler  esp8266.o
+    0x0800041c   0x0800041c   0x00000090   Code   RO           91    .text.ESP8266_Init  esp8266.o
+    0x080004ac   0x080004ac   0x00000044   Code   RO          103    .text.ESP8266_PrintBuffer  esp8266.o
+    0x080004f0   0x080004f0   0x00000724   Code   RO          111    .text.ESP8266_ReadMqttMessage  esp8266.o
+    0x08000c14   0x08000c14   0x00000028   Code   RO           99    .text.ESP8266_SendBytes  esp8266.o
+    0x08000c3c   0x08000c3c   0x0000013c   Code   RO          109    .text.ESP8266_SendCommandWait  esp8266.o
+    0x08000d78   0x08000d78   0x0000002a   Code   RO           97    .text.ESP8266_SendString  esp8266.o
+    0x08000da2   0x08000da2   0x00000002   PAD
+    0x08000da4   0x08000da4   0x000000b2   Code   RO          107    .text.ESP8266_WaitFor  esp8266.o
+    0x08000e56   0x08000e56   0x00000002   PAD
+    0x08000e58   0x08000e58   0x00000044   Code   RO          105    .text.ESP8266_WaitInputIdle  esp8266.o
+    0x08000e9c   0x08000e9c   0x0000032a   Code   RO          244    .text.GPIO_Init     stm32f10x_gpio.o
+    0x080011c6   0x080011c6   0x00000002   PAD
+    0x080011c8   0x080011c8   0x000000c8   Code   RO           60    .text.Gateway_FetchLine  bsp_usart.o
+    0x08001290   0x08001290   0x0000010a   Code   RO           62    .text.Gateway_PrintLine  bsp_usart.o
+    0x0800139a   0x0800139a   0x00000002   PAD
+    0x0800139c   0x0800139c   0x000000f0   Code   RO           54    .text.Gateway_SendAlarmMode  bsp_usart.o
+    0x0800148c   0x0800148c   0x000001dc   Code   RO           58    .text.Gateway_SendNodeAlarmEnable  bsp_usart.o
+    0x08001668   0x08001668   0x000001dc   Code   RO           56    .text.Gateway_SendNodeAlarmState  bsp_usart.o
+    0x08001844   0x08001844   0x0000007a   Code   RO           64    .text.Gateway_UART4_IRQHandler  bsp_usart.o
+    0x080018be   0x080018be   0x00000002   PAD
+    0x080018c0   0x080018c0   0x000000de   Code   RO           48    .text.Gateway_USART_Init  bsp_usart.o
+    0x0800199e   0x0800199e   0x00000002   PAD
+    0x080019a0   0x080019a0   0x00000002   Code   RO            4    .text.HardFault_Handler  stm32f10x_it.o
+    0x080019a2   0x080019a2   0x00000002   PAD
+    0x080019a4   0x080019a4   0x00000002   Code   RO            6    .text.MemManage_Handler  stm32f10x_it.o
+    0x080019a6   0x080019a6   0x00000002   PAD
+    0x080019a8   0x080019a8   0x00000002   Code   RO            2    .text.NMI_Handler   stm32f10x_it.o
+    0x080019aa   0x080019aa   0x00000002   PAD
+    0x080019ac   0x080019ac   0x00000060   Code   RO          286    .text.NVIC_Init     misc.o
+    0x08001a0c   0x08001a0c   0x00000014   Code   RO          284    .text.NVIC_PriorityGroupConfig  misc.o
+    0x08001a20   0x08001a20   0x000000be   Code   RO          127    .text.OneNET_Append  onenet_mqtt.o
+    0x08001ade   0x08001ade   0x00000002   PAD
+    0x08001ae0   0x08001ae0   0x00000144   Code   RO          135    .text.OneNET_AppendInt  onenet_mqtt.o
+    0x08001c24   0x08001c24   0x000003e8   Code   RO          133    .text.OneNET_ConnectMqtt  onenet_mqtt.o
+    0x0800200c   0x0800200c   0x0000056c   Code   RO          131    .text.OneNET_ConnectWifi  onenet_mqtt.o
+    0x08002578   0x08002578   0x0000009c   Code   RO          125    .text.OneNET_Copy   onenet_mqtt.o
+    0x08002614   0x08002614   0x000001fe   Code   RO          129    .text.OneNET_MqttRawPublish  onenet_mqtt.o
+    0x08002812   0x08002812   0x00000002   PAD
+    0x08002814   0x08002814   0x000000e0   Code   RO          141    .text.OneNET_PostAlarmEnables  onenet_mqtt.o
+    0x080028f4   0x080028f4   0x0000025c   Code   RO          143    .text.OneNET_PostProperties  onenet_mqtt.o
+    0x08002b50   0x08002b50   0x000007b2   Code   RO          145    .text.OneNET_ProcessSetMessage  onenet_mqtt.o
+    0x08003302   0x08003302   0x00000002   PAD
+    0x08003304   0x08003304   0x000001a4   Code   RO          149    .text.OneNET_ReadJsonBool  onenet_mqtt.o
+    0x080034a8   0x080034a8   0x00000094   Code   RO          123    .text.OneNET_ReplySetSuccess  onenet_mqtt.o
+    0x0800353c   0x0800353c   0x00000158   Code   RO          137    .text.OneNET_SocketSendPacket  onenet_mqtt.o
+    0x08003694   0x08003694   0x0000008e   Code   RO          147    .text.OneNET_StrContains  onenet_mqtt.o
+    0x08003722   0x08003722   0x00000002   PAD
+    0x08003724   0x08003724   0x00000358   Code   RO          139    .text.OneNET_Subscribe  onenet_mqtt.o
+    0x08003a7c   0x08003a7c   0x00000002   Code   RO           16    .text.PendSV_Handler  stm32f10x_it.o
+    0x08003a7e   0x08003a7e   0x00000002   PAD
+    0x08003a80   0x08003a80   0x00000018   Code   RO          212    .text.RCC_APB1PeriphClockCmd  stm32f10x_rcc.o
+    0x08003a98   0x08003a98   0x00000018   Code   RO          210    .text.RCC_APB2PeriphClockCmd  stm32f10x_rcc.o
+    0x08003ab0   0x08003ab0   0x0000008c   Code   RO          206    .text.RCC_GetClocksFreq  stm32f10x_rcc.o
+    0x08003b3c   0x08003b3c   0x0000008e   Code   RO           35    .text.ReportAlarmEnables  main.o
+    0x08003bca   0x08003bca   0x00000002   PAD
+    0x08003bcc   0x08003bcc   0x00000002   Code   RO           12    .text.SVC_Handler   stm32f10x_it.o
+    0x08003bce   0x08003bce   0x00000002   PAD
+    0x08003bd0   0x08003bd0   0x000000fa   Code   RO           33    .text.SyncAlarmToZigbee  main.o
+    0x08003cca   0x08003cca   0x00000002   PAD
+    0x08003ccc   0x08003ccc   0x00000002   Code   RO           18    .text.SysTick_Handler  stm32f10x_it.o
+    0x08003cce   0x08003cce   0x00000002   PAD
+    0x08003cd0   0x08003cd0   0x00000146   Code   RO          368    .text.SystemInit    system_stm32f10x.o
+    0x08003e16   0x08003e16   0x00000002   PAD
+    0x08003e18   0x08003e18   0x00000004   Code   RO           20    .text.UART4_IRQHandler  stm32f10x_it.o
+    0x08003e1c   0x08003e1c   0x00000004   Code   RO           22    .text.USART2_IRQHandler  stm32f10x_it.o
+    0x08003e20   0x08003e20   0x00000014   Code   RO          312    .text.USART_Cmd     stm32f10x_usart.o
+    0x08003e34   0x08003e34   0x0000000a   Code   RO          352    .text.USART_GetFlagStatus  stm32f10x_usart.o
+    0x08003e3e   0x08003e3e   0x00000002   PAD
+    0x08003e40   0x08003e40   0x00000032   Code   RO          356    .text.USART_GetITStatus  stm32f10x_usart.o
+    0x08003e72   0x08003e72   0x00000002   PAD
+    0x08003e74   0x08003e74   0x0000002e   Code   RO          314    .text.USART_ITConfig  stm32f10x_usart.o
+    0x08003ea2   0x08003ea2   0x00000002   PAD
+    0x08003ea4   0x08003ea4   0x000000b6   Code   RO          304    .text.USART_Init    stm32f10x_usart.o
+    0x08003f5a   0x08003f5a   0x00000002   PAD
+    0x08003f5c   0x08003f5c   0x00000008   Code   RO          330    .text.USART_ReceiveData  stm32f10x_usart.o
+    0x08003f64   0x08003f64   0x00000016   Code   RO           50    .text.USART_SendByte  bsp_usart.o
+    0x08003f7a   0x08003f7a   0x00000002   PAD
+    0x08003f7c   0x08003f7c   0x00000008   Code   RO          328    .text.USART_SendData  stm32f10x_usart.o
+    0x08003f84   0x08003f84   0x0000002e   Code   RO           52    .text.USART_SendString  bsp_usart.o
+    0x08003fb2   0x08003fb2   0x00000002   PAD
+    0x08003fb4   0x08003fb4   0x00000002   Code   RO           10    .text.UsageFault_Handler  stm32f10x_it.o
+    0x08003fb6   0x08003fb6   0x00000002   PAD
+    0x08003fb8   0x08003fb8   0x000016b0   Code   RO           31    .text.main          main.o
+    0x08005668   0x08005668   0x0000000e   Code   RO          415    i.__scatterload_copy  mc_w.l(handlers.o)
+    0x08005676   0x08005676   0x00000002   Code   RO          416    i.__scatterload_null  mc_w.l(handlers.o)
+    0x08005678   0x08005678   0x0000000e   Code   RO          417    i.__scatterload_zeroinit  mc_w.l(handlers.o)
+    0x08005686   0x08005686   0x00000004   Data   RO          231    .rodata.ADCPrescTable  stm32f10x_rcc.o
+    0x0800568a   0x0800568a   0x00000010   Data   RO          230    .rodata.APBAHBPrescTable  stm32f10x_rcc.o
+    0x0800569a   0x0800569a   0x000001a5   Data   RO           37    .rodata.str1.1      main.o
+    0x0800583f   0x0800583f   0x00000361   Data   RO          152    .rodata.str1.1      onenet_mqtt.o
+    0x08005ba0   0x08005ba0   0x00000020   Data   RO          414    Region$$Table       anon$$obj.o
+
+
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08005bc0, Size: 0x00000e88, Max: 0x00010000, ABSOLUTE)
+
+    Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x20000000   0x08005bc0   0x00000034   Data   RW           39    .data..L_MergedGlobals  main.o
+    0x20000034   0x08005bf4   0x00000004   Data   RW          372    .data.SystemCoreClock  system_stm32f10x.o
+    0x20000038   0x08005bf8   0x00000002   Data   RW          156    .data.onenetPacketId  onenet_mqtt.o
+    0x2000003a   0x08005bfa   0x00000002   Data   RW          157    .data.onenetPostId  onenet_mqtt.o
+    0x2000003c   0x08005bfc   0x00000004   PAD
+    0x20000040        -       0x00000044   Zero   RW           66    .bss..L_MergedGlobals  bsp_usart.o
+    0x20000084        -       0x00000400   Zero   RW          114    .bss.espRxBuffer    esp8266.o
+    0x20000484        -       0x00000002   Zero   RW          113    .bss.espRxLen       esp8266.o
+    0x20000486        -       0x00000100   Zero   RW          153    .bss.onenetCmd      onenet_mqtt.o
+    0x20000586        -       0x00000200   Zero   RW          151    .bss.onenetJson     onenet_mqtt.o
+    0x20000786        -       0x00000300   Zero   RW          154    .bss.onenetPacket   onenet_mqtt.o
+    0x20000a86   0x08005bfc   0x00000002   PAD
+    0x20000a88        -       0x00000400   Zero   RW          381    STACK               startup_stm32f10x_hd.o
+
+
+==============================================================================
+
+Image component sizes
+
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
+
+      2070        280          0          0         68      12204   bsp_usart.o
+       310          0          0          0          0       7450   dht11.o
+      2970         24          0          0       1026      14007   esp8266.o
+      6200        144        421         52          0      15027   main.o
+       116          0          0          0          0       3535   misc.o
+      8276        756        865          4       1536      25309   onenet_mqtt.o
+        36          8        304          0       1024        988   startup_stm32f10x_hd.o
+       810          0          0          0          0       8748   stm32f10x_gpio.o
+        26          0          0          0          0       1296   stm32f10x_it.o
+       188          0         20          0          0       9073   stm32f10x_rcc.o
+       324          0          0          0          0       8953   stm32f10x_usart.o
+       326          0          0          4          0       2750   system_stm32f10x.o
+
+    ----------------------------------------------------------------------
+     21712       1212       1642         60       3660     109340   Object Totals
+         0          0         32          0          0          0   (incl. Generated)
+        60          0          0          0          6          0   (incl. Padding)
+
+    ----------------------------------------------------------------------
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Member Name
+
+         0          0          0          0          0          0   entry.o
+         0          0          0          0          0          0   entry10a.o
+         0          0          0          0          0          0   entry11a.o
+         8          4          0          0          0          0   entry2.o
+         4          0          0          0          0          0   entry5.o
+         0          0          0          0          0          0   entry7b.o
+         0          0          0          0          0          0   entry8b.o
+         8          4          0          0          0          0   entry9a.o
+        30          0          0          0          0          0   handlers.o
+        48         10          0          0          0         68   init.o
+        36          0          0          0          0         68   memcpya.o
+
+    ----------------------------------------------------------------------
+       134         18          0          0          0        136   Library Totals
+         0          0          0          0          0          0   (incl. Padding)
+
+    ----------------------------------------------------------------------
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Name
+
+       134         18          0          0          0        136   mc_w.l
+
+    ----------------------------------------------------------------------
+       134         18          0          0          0        136   Library Totals
+
+    ----------------------------------------------------------------------
+
+==============================================================================
+
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
+
+     21846       1230       1642         60       3660     109428   Grand Totals
+     21846       1230       1642         60       3660     109428   ELF Image Totals
+     21846       1230       1642         60          0          0   ROM Totals
+
+==============================================================================
+
+    Total RO  Size (Code + RO Data)                23488 (  22.94kB)
+    Total RW  Size (RW Data + ZI Data)              3720 (   3.63kB)
+    Total ROM Size (Code + RO Data + RW Data)      23548 (  23.00kB)
+
+==============================================================================
+

@@ -1,0 +1,17 @@
+--cpu Cortex-M3
+".\stm3210e-eval\stm32f10x_it.o"
+".\stm3210e-eval\main.o"
+".\stm3210e-eval\bsp_usart.o"
+".\stm3210e-eval\dht11.o"
+".\stm3210e-eval\esp8266.o"
+".\stm3210e-eval\onenet_mqtt.o"
+".\stm3210e-eval\stm32f10x_rcc.o"
+".\stm3210e-eval\stm32f10x_gpio.o"
+".\stm3210e-eval\misc.o"
+".\stm3210e-eval\stm32f10x_usart.o"
+".\stm3210e-eval\system_stm32f10x.o"
+".\stm3210e-eval\startup_stm32f10x_hd.o"
+--library_type=microlib --strict --scatter ".\STM3210E-EVAL\STM3210E-EVAL.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list ".\STM3210E-EVAL\STM3210E-EVAL.map" -o .\STM3210E-EVAL\STM3210E-EVAL.axf

@@ -1,0 +1,12 @@
+﻿COM13 STM32 USART1 output:
+
+STM32 Zigbee Gateway Ready
+Node1 T:25 H:60
+Node2 T:26 H:58
+Node1 T:26 H:61
+Node2 T:27 H:59
+Node1 T:27 H:62
+Node2 T:28 H:60
+
+Result:
+Both Node1 and Node2 air-detection data were received by the STM32 gateway and printed through USART1.

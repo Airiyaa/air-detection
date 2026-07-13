@@ -1,0 +1,9 @@
+COM13 STM32 USART1 output:
+
+STM32 DHT11 Ready
+DHT11 T:26C H:55%
+DHT11 T:26C H:56%
+DHT11 T:27C H:57%
+
+Result:
+The STM32 board reads the onboard DHT11 sensor through PB9 and prints temperature/humidity data through USART1.
